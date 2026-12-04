@@ -1,0 +1,79 @@
+/* =========================================================================
+   DARK THEME - html[data-theme="dark"]            *** GENERATED FILE ***
+   Do not edit by hand. Regenerate with:  node scripts/generate-theme-dark.mjs
+   (palette and mappings: scripts/generate-theme-dark.mjs). Check freshness
+   with --check. The Light theme is untouched: only dark selectors live here.
+   Palette: Charcoal Black. Blue is reserved for links, buttons, selection,
+   indicators and focus; backgrounds stay neutral.
+   Not remapped on purpose: the intentionally dark panels (#111111, #1C1C1C,
+   #222222, #2E2E2E ...), brand colours, status colours used on dark panels,
+   and every image/logo.
+   ========================================================================= */
+html[data-theme="dark"]{color-scheme:dark;--dk-page:#0D0F12;--dk-section-alt:#101317;--dk-surface:#16191E;--dk-inset:#1B1F25;--dk-elevated:#20242B;--dk-raised:#2A2F37;--dk-accent-soft:#1A2230;--dk-accent-mid:#1F2A3C;--dk-ok-soft:#0F2A1E;--dk-warn-soft:#2A2410;--dk-warn-soft2:#332B10;--dk-err-soft:#2B1517;--dk-hover-surface:#1B1F25;--dk-hover-muted:#252A32;--dk-hover-raised:#2E343C;--dk-hover-accent-soft:#1F2A3C;--dk-hover-accent-mid:#24334A;--dk-disabled:#2A2F37;--dk-disabled-accent:#1F3150;--dk-chat:#1B1F25;--dk-tx-strong:#F1F3F5;--dk-tx-1:#E1E5EA;--dk-tx-2:#D0D6DE;--dk-tx-3:#B8C0CC;--dk-tx-4:#A3ADBB;--dk-tx-5:#8A94A2;--dk-tx-ph:#7B8594;--dk-tx-white:#FFFFFF;--dk-accent:#60A5FA;--dk-accent-hi:#93C5FD;--dk-accent-hi2:#BFDBFE;--dk-accent-solid:#3B82F6;--dk-ok:#4ADE80;--dk-ok2:#34D399;--dk-warn:#FBBF24;--dk-warn-tx:#FCD34D;--dk-err:#F87171;--dk-err-tx:#FCA5A5;--dk-bd-1:#30353D;--dk-bd-2:#3A404A;--dk-bd-3:#23272E;--dk-bd-accent:#2B3A52;--dk-bd-accent2:#34507F;--dk-bd-ok:#1F5C43;--dk-bd-warn:#6B5416;--dk-bd-err:#5E2528;--dk-bd-err2:#6E2B2E;--dk-bd-h-accent:#3D5E94;--dk-bd-h-2:#4A515C;--dk-bd-gh-accent:#4F7FC8;--dk-bd-ctl:#6B7482;--dk-bd-ctl-accent:#4F7FC8;--dk-sel-bg:#1E3A6B;--dk-sel-tx:#BFDBFE;}
+html[data-theme="dark"]{color:var(--dk-tx-strong);background-color:var(--dk-page)}
+html[data-theme="dark"] .active\:bg-\[\#DBEAFE\]:active{background-color:var(--dk-accent-mid)}
+html[data-theme="dark"] .active\:border-\[\#93C5FD\]:active{border-color:var(--dk-bd-accent2)}
+html[data-theme="dark"] .active\:text-\[\#1D4ED8\]:active{color:var(--dk-accent-hi2)}
+html[data-theme="dark"] .bg-\[\#DBEAFE\]{background-color:var(--dk-accent-mid)}
+html[data-theme="dark"] .bg-\[\#DCFCE7\]{background-color:var(--dk-ok-soft)}
+html[data-theme="dark"] .bg-\[\#E2E8F0\]{background-color:var(--dk-raised)}
+html[data-theme="dark"] .bg-\[\#EFF6FF\]{background-color:var(--dk-accent-soft)}
+html[data-theme="dark"] .bg-\[\#F1F5F9\]{background-color:var(--dk-elevated)}
+html[data-theme="dark"] .bg-\[\#F8FAFC\]{background-color:var(--dk-inset)}
+html[data-theme="dark"] .bg-\[\#FEF2F2\]{background-color:var(--dk-err-soft)}
+html[data-theme="dark"] .bg-\[\#FEF3C7\]{background-color:var(--dk-warn-soft2)}
+html[data-theme="dark"] .bg-\[\#FFFBEB\]{background-color:var(--dk-warn-soft)}
+html[data-theme="dark"] .bg-\[\#FFFFFF\]{background-color:var(--dk-surface)}
+html[data-theme="dark"] .bg-\[\#FFFFFF\]\/90{background-color:color-mix(in srgb,var(--dk-page) 90%,transparent)}
+html[data-theme="dark"] .bg-\[\#FFFFFF\]\/95{background-color:color-mix(in srgb,var(--dk-page) 95%,transparent)}
+html[data-theme="dark"] .border-\[\#93C5FD\]{border-color:var(--dk-bd-accent2)}
+html[data-theme="dark"] .border-\[\#BBF7D0\]{border-color:var(--dk-bd-ok)}
+html[data-theme="dark"] .border-\[\#BFDBFE\]{border-color:var(--dk-bd-accent)}
+html[data-theme="dark"] .border-\[\#CBD5E1\]{border-color:var(--dk-bd-2)}
+html[data-theme="dark"] .border-\[\#E2E8F0\]{border-color:var(--dk-bd-1)}
+html[data-theme="dark"] .border-\[\#F1F5F9\]{border-color:var(--dk-bd-3)}
+html[data-theme="dark"] .border-\[\#FCA5A5\]{border-color:var(--dk-bd-err2)}
+html[data-theme="dark"] .border-\[\#FDE68A\]{border-color:var(--dk-bd-warn)}
+html[data-theme="dark"] .border-\[\#FECACA\]{border-color:var(--dk-bd-err)}
+html[data-theme="dark"] .disabled\:bg-\[\#93C5FD\]:disabled{background-color:var(--dk-disabled-accent)}
+html[data-theme="dark"] .disabled\:bg-\[\#CBD5E1\]:disabled{background-color:var(--dk-disabled)}
+html[data-theme="dark"] .focus-visible\:outline-\[\#2563EB\]:focus-visible{outline-color:var(--dk-accent-solid)}
+html[data-theme="dark"] .focus\:outline-\[\#2563EB\]:focus{outline-color:var(--dk-accent-solid)}
+@media (hover:hover){html[data-theme="dark"] .group:hover .group-hover\:border-\[\#93C5FD\]{border-color:var(--dk-bd-gh-accent)}}
+@media (hover:hover){html[data-theme="dark"] .group:hover .group-hover\:text-\[\#2563EB\]{color:var(--dk-accent-hi)}}
+@media (hover:hover){html[data-theme="dark"] .hover\:bg-\[\#DBEAFE\]:hover{background-color:var(--dk-hover-accent-mid)}}
+@media (hover:hover){html[data-theme="dark"] .hover\:bg-\[\#E2E8F0\]:hover{background-color:var(--dk-hover-raised)}}
+@media (hover:hover){html[data-theme="dark"] .hover\:bg-\[\#EFF6FF\]:hover{background-color:var(--dk-hover-accent-soft)}}
+@media (hover:hover){html[data-theme="dark"] .hover\:bg-\[\#F1F5F9\]:hover{background-color:var(--dk-hover-muted)}}
+@media (hover:hover){html[data-theme="dark"] .hover\:bg-\[\#FFFFFF\]:hover{background-color:var(--dk-hover-surface)}}
+@media (hover:hover){html[data-theme="dark"] .hover\:border-\[\#BFDBFE\]:hover{border-color:var(--dk-bd-h-accent)}}
+@media (hover:hover){html[data-theme="dark"] .hover\:border-\[\#CBD5E1\]:hover{border-color:var(--dk-bd-h-2)}}
+@media (hover:hover){html[data-theme="dark"] .hover\:text-\[\#111111\]:hover{color:var(--dk-tx-white)}}
+@media (hover:hover){html[data-theme="dark"] .hover\:text-\[\#1D4ED8\]:hover{color:var(--dk-accent-hi2)}}
+@media (hover:hover){html[data-theme="dark"] .hover\:text-\[\#2563EB\]:hover{color:var(--dk-accent-hi)}}
+html[data-theme="dark"] .placeholder\:text-\[\#94A3B8\]::placeholder{color:var(--dk-tx-ph)}
+html[data-theme="dark"] .selection\:bg-\[\#EFF6FF\]::selection,html[data-theme="dark"] .selection\:bg-\[\#EFF6FF\] *::selection{background-color:var(--dk-sel-bg)}
+html[data-theme="dark"] .selection\:text-\[\#2563EB\]::selection,html[data-theme="dark"] .selection\:text-\[\#2563EB\] *::selection{color:var(--dk-sel-tx)}
+html[data-theme="dark"] .text-\[\#059669\]{color:var(--dk-ok2)}
+html[data-theme="dark"] .text-\[\#111111\]{color:var(--dk-tx-strong)}
+html[data-theme="dark"] .text-\[\#16A34A\]{color:var(--dk-ok)}
+html[data-theme="dark"] .text-\[\#1D4ED8\]{color:var(--dk-accent-hi)}
+html[data-theme="dark"] .text-\[\#1E293B\]{color:var(--dk-tx-1)}
+html[data-theme="dark"] .text-\[\#1E3A8A\]{color:var(--dk-accent-hi2)}
+html[data-theme="dark"] .text-\[\#2563EB\]{color:var(--dk-accent)}
+html[data-theme="dark"] .text-\[\#334155\]{color:var(--dk-tx-2)}
+html[data-theme="dark"] .text-\[\#475569\]{color:var(--dk-tx-3)}
+html[data-theme="dark"] .text-\[\#64748B\]{color:var(--dk-tx-4)}
+html[data-theme="dark"] .text-\[\#78350F\]{color:var(--dk-warn-tx)}
+html[data-theme="dark"] .text-\[\#94A3B8\]{color:var(--dk-tx-5)}
+html[data-theme="dark"] .text-\[\#991B1B\]{color:var(--dk-err-tx)}
+html[data-theme="dark"] .text-\[\#D97706\]{color:var(--dk-warn)}
+html[data-theme="dark"] .text-\[\#DC2626\]{color:var(--dk-err)}
+html[data-theme="dark"] .bg-white\/95{background-color:color-mix(in srgb,var(--dk-page) 95%,transparent)}
+html[data-theme="dark"] body,html[data-theme="dark"] body.bg-\[\#FFFFFF\],html[data-theme="dark"] section.bg-\[\#FFFFFF\]{background-color:var(--dk-page)}
+html[data-theme="dark"] section.bg-\[\#F8FAFC\]{background-color:var(--dk-section-alt)}
+html[data-theme="dark"] .chatbot-window{background-color:var(--dk-chat);border-color:var(--dk-bd-2);box-shadow:0 24px 48px -12px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.04)}
+html[data-theme="dark"] :is(input,select,textarea,button,a)[class*="border-[#CBD5E1]"]:not(:hover):not(:focus):not(:focus-visible),html[data-theme="dark"] [role="radiogroup"][class*="border-[#CBD5E1]"],html[data-theme="dark"] button[class*="border-[#E2E8F0]"]:not(:hover):not(:focus):not(:focus-visible){border-color:var(--dk-bd-ctl)}
+html[data-theme="dark"] :is(button,a)[class*="border-[#BFDBFE]"]:not(:hover):not(:focus):not(:focus-visible){border-color:var(--dk-bd-ctl-accent)}
+html[data-theme="dark"] :is(input,select,textarea)[class*="border-[#CBD5E1]"]:focus,html[data-theme="dark"] :is(button,a)[class*="hover:border-[#2563EB]"]:is([class*="border-[#CBD5E1]"],[class*="border-[#BFDBFE]"]):hover{border-color:var(--dk-accent-solid)}
+html[data-theme="dark"] .service-card:hover .service-icon-container{border-color:var(--dk-bd-gh-accent);box-shadow:0 4px 12px -2px rgba(59,130,246,.28)}

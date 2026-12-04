@@ -44,6 +44,9 @@ import {
   RefreshCw,
   Compass,
   BrainCircuit,
+  Monitor,
+  Sun,
+  Moon,
   FileText,
   Briefcase,
   Award,
@@ -67,6 +70,7 @@ import {
   CheckCircle,
   Download
 } from 'lucide-react';
+import { applyTheme, readStoredThemeMode, storeThemeMode, subscribeToSystemTheme, type ThemeMode } from './theme';
 
 // =============================================================================
 // VERBATIM LOCKED TEXT SOURCES (Read directly from data/profile.js & data/projects.json)
@@ -237,8 +241,63 @@ function RevealCard({
   );
 }
 
+// Theme switcher: System / Light / Dark. Compact icon-only radiogroup with roving tabindex.
+const THEME_OPTIONS: { mode: ThemeMode; Icon: typeof Monitor; labelIt: string; labelEn: string }[] = [
+  { mode: 'system', Icon: Monitor, labelIt: 'Tema di sistema', labelEn: 'System theme' },
+  { mode: 'light', Icon: Sun, labelIt: 'Tema chiaro', labelEn: 'Light theme' },
+  { mode: 'dark', Icon: Moon, labelIt: 'Tema scuro', labelEn: 'Dark theme' }
+];
+
+function ThemeSwitcher({ mode, lang, onChange }: { mode: ThemeMode; lang: 'it' | 'en'; onChange: (m: ThemeMode) => void }) {
+  const refs = useRef<Array<HTMLButtonElement | null>>([]);
+  const onKeyDown = (e: React.KeyboardEvent, index: number) => {
+    let next = -1;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (index + 1) % THEME_OPTIONS.length;
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (index - 1 + THEME_OPTIONS.length) % THEME_OPTIONS.length;
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = THEME_OPTIONS.length - 1;
+    if (next >= 0) {
+      e.preventDefault();
+      onChange(THEME_OPTIONS[next].mode);
+      refs.current[next]?.focus();
+    }
+  };
+  return (
+    <div
+      role="radiogroup"
+      aria-label={lang === 'it' ? 'Tema del sito' : 'Site theme'}
+      className="flex items-center border border-[#CBD5E1] rounded-lg p-0.5 bg-[#F8FAFC]"
+    >
+      {THEME_OPTIONS.map(({ mode: m, Icon, labelIt, labelEn }, index) => {
+        const label = lang === 'it' ? labelIt : labelEn;
+        const selected = mode === m;
+        return (
+          <button
+            key={m}
+            ref={(el) => { refs.current[index] = el; }}
+            type="button"
+            role="radio"
+            aria-checked={selected}
+            aria-label={label}
+            title={label}
+            tabIndex={selected ? 0 : -1}
+            onClick={() => onChange(m)}
+            onKeyDown={(e) => onKeyDown(e, index)}
+            className={`p-1 max-[359px]:p-0.5 rounded-md transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#2563EB] ${
+              selected ? 'bg-[#2563EB] text-white shadow-2xs' : 'text-[#64748B] hover:text-[#111111]'
+            }`}
+          >
+            <Icon className="w-3.5 h-3.5" aria-hidden="true" />
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
 export default function App() {
   const [siteLang, setSiteLang] = useState<'it' | 'en'>('it');
+  const [themeMode, setThemeMode] = useState<ThemeMode>(() => readStoredThemeMode());
 
   // Section 3: Methodology drawer is collapsed by default
   const [expandedProjectId, setExpandedProjectId] = useState<string | null>(null);
@@ -643,6 +702,13 @@ export default function App() {
       .filter((item): item is ChatbotQAItem => !!item);
   }, []);
 
+  // Theme: apply on change; while in System mode follow OS changes live.
+  useEffect(() => {
+    applyTheme(themeMode);
+    if (themeMode !== 'system') return undefined;
+    return subscribeToSystemTheme(() => applyTheme('system'));
+  }, [themeMode]);
+
   const handleLanguageToggle = (lang: 'it' | 'en') => {
     setSiteLang(lang);
     setChatMessages([
@@ -815,7 +881,7 @@ export default function App() {
                 Sticky on desktop (top-14 below persistent bar), mobile sticky intact
                 =================================================================== */}
             <header className="sticky top-0 z-40 bg-[#FFFFFF]/95 backdrop-blur-md border-b border-[#E2E8F0]">
-              <div className={`mx-auto ${isMobileSim ? 'px-4' : 'px-6 lg:px-12'} h-16 flex items-center justify-between gap-4`}>
+              <div className={`mx-auto ${isMobileSim ? 'px-4' : 'px-6 lg:px-12'} h-16 flex items-center justify-between gap-4 max-[359px]:gap-2 max-[359px]:!px-3`}>
                 {/* Zone 1: Wordmark + Authentic logo motif with #7AA7FF accent */}
                 <a
                   href="#preview-hero"
@@ -824,7 +890,7 @@ export default function App() {
                   <LogoGraphMotif className="w-6 h-5" />
                   <span>Matteo Cavo</span>
                   {!isConstrainedSim && (
-                    <span className="hidden sm:inline-flex items-center gap-1.5 text-xs text-[#475569] font-normal">
+                    <span className="hidden sm:inline-flex min-[1024px]:max-[1180px]:!hidden items-center gap-1.5 text-xs text-[#475569] font-normal">
                       <span className="text-[#CBD5E1]" aria-hidden="true">/</span>
                       <span>AI &amp; Data Engineer | Data &amp; BI Analyst</span>
                     </span>
@@ -862,7 +928,7 @@ export default function App() {
                 )}
 
                 {/* Zone 3: Language Toggle + Theme Switcher + CTA / Hamburger Menu */}
-                <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+                <div className="flex items-center gap-2 sm:gap-2.5 max-[359px]:gap-1.5 shrink-0">
                   {/* Language Toggle */}
                   <div className="flex items-center border border-[#CBD5E1] rounded-lg p-0.5 bg-[#F8FAFC]">
                     <button
@@ -884,6 +950,8 @@ export default function App() {
                       EN
                     </button>
                   </div>
+
+                  <ThemeSwitcher mode={themeMode} lang={siteLang} onChange={(m) => { setThemeMode(m); storeThemeMode(m); }} />
 
                   {!isConstrainedSim ? (
                     <a
