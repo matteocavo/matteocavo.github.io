@@ -80,7 +80,7 @@ const LOCKED_PROFILE_TEXT = {
     heroTag: 'AI & DATA ENGINEER · DATA & BI ANALYST · AI & GENAI · ETL & AUTOMAZIONE · ADVANCED ANALYTICS',
     heroTitle: 'Trasformo i dati in insight chiari e decisioni efficaci.',
     heroP1: 'Professionista multidisciplinare con oltre 15 anni di esperienza internazionale tra digitale, creatività, content operations e dati, inclusi oltre cinque anni in Nielsen/Gracenote, con un percorso di specializzazione in Data Analytics, Business Intelligence e Data Engineering.',
-    heroP2: 'Oggi sviluppo pipeline ETL/ELT, modelli dati e dashboard Power BI con Python, SQL, DuckDB e Databricks, integrando analisi statistica e machine learning applicato. Utilizzo inoltre strumenti AI e Generative AI come ChatGPT, Claude e Codex per sviluppo assistito, automazione dei workflow e supporto alle decisioni basate sui dati.',
+    heroP2: 'Oggi sviluppo pipeline ETL/ELT, modelli dati e dashboard Power BI con Python, SQL, DuckDB e Databricks, integrando analisi statistica e machine learning applicato. Progetto inoltre applicazioni AI e sistemi RAG con ricerca semantica, integrazione LLM e risposte basate su fonti verificabili. Utilizzo strumenti di Generative AI come ChatGPT, Claude e Codex per sviluppo assistito, automazione dei workflow e supporto alle decisioni basate sui dati.',
     heroP3: 'Il mio percorso unisce web e multimedia design, direzione creativa, gestione di progetti internazionali e ottimizzazione di metadata e workflow editoriali su larga scala. Questo mi permette di collegare struttura, processo, comunicazione visiva e business insight in modo concreto.',
     aboutTitle: 'Un profilo multidisciplinare costruito per l’analytics moderna.',
     aboutP1: 'Ho iniziato come Web & Multimedia Designer, sviluppando competenze in UX, design digitale e produzione di contenuti, con una forte capacità di trasformare idee e informazioni in risultati chiari, concreti e fruibili.',
@@ -112,7 +112,7 @@ const LOCKED_PROFILE_TEXT = {
     heroTag: 'AI & DATA ENGINEER · DATA & BI ANALYST · AI & GENAI · ETL & AUTOMATION · ADVANCED ANALYTICS',
     heroTitle: 'Turning data into clear insights and effective decisions.',
     heroP1: 'Multidisciplinary professional with over 15 years of international experience across digital media, creative projects, content operations and data, including more than five years at Nielsen/Gracenote, followed by a focused transition into Data Analytics, Business Intelligence and Data Engineering.',
-    heroP2: 'Today I build ETL/ELT pipelines, data models and Power BI dashboards using Python, SQL, DuckDB and Databricks, combining statistical analysis with applied machine learning. I also use AI and Generative AI tools such as ChatGPT, Claude and Codex for AI-assisted development, workflow automation and data-driven decision support.',
+    heroP2: 'Today, I develop ETL/ELT pipelines, data models and Power BI dashboards using Python, SQL, DuckDB and Databricks, integrating statistical analysis and applied machine learning. I also design AI applications and RAG systems with semantic retrieval, LLM integration and source-grounded responses. I use Generative AI tools such as ChatGPT, Claude and Codex for AI-assisted development, workflow automation and data-driven decision support.',
     heroP3: 'My path spans web and multimedia design, creative direction, international project leadership, and large-scale metadata and editorial workflow optimization giving me a strong ability to connect process, structure, communication, and business insight.',
     aboutTitle: 'A multidisciplinary profile built for modern analytics.',
     aboutP1: 'I started as a Web & Multimedia Designer, developing skills in UX, digital design, and content production, with a strong ability to turn ideas and information into clear, usable outcomes.',
@@ -686,6 +686,7 @@ export default function App() {
       'services_overview',
       'services_power_bi',
       'services_data_quality',
+      'services_ai_engineering',
       'services_data_engineering',
       'services_automation',
       'services_strategy_kpi',
@@ -2130,9 +2131,8 @@ export default function App() {
                   {SERVICES_CATALOG.map((service, sIdx) => {
                     const IconComponent = {
                       'power-bi': BarChart3,
-                      'analytics-python-sql': Code2,
+                      'analytics-data-quality': Code2,
                       'data-engineering': Database,
-                      'data-quality-cleaning': ShieldCheck,
                       'reporting-automation': RefreshCw,
                       'analytics-strategy': Compass,
                       'ai-engineering-genai': BrainCircuit
@@ -2178,7 +2178,7 @@ export default function App() {
                         {/* Tech pills & direct inquiry action */}
                         <div className="pt-3 border-t border-[#E2E8F0] min-w-0">
                           <div className="flex flex-wrap gap-1.5 mb-3 min-w-0">
-                            {service.technologies.slice(0, service.id === 'ai-engineering-genai' ? 5 : 4).map((tech) => (
+                            {service.technologies.slice(0, service.id === 'ai-engineering-genai' ? 5 : service.id === 'analytics-data-quality' ? 6 : 4).map((tech) => (
                               <span
                                 key={tech}
                                 className="text-[10px] font-mono bg-[#F8FAFC] text-[#334155] px-2 py-0.5 rounded border border-[#E2E8F0] whitespace-nowrap"
