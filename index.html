@@ -58,11 +58,27 @@
     }
     </script>
 
+    <!-- Theme bootstrap: sets data-theme before first paint (no flash of the wrong theme).
+         Keep the storage key in sync with src/theme.ts -->
+    <script>
+      (function () {
+        try {
+          var mode = 'system';
+          try { var v = localStorage.getItem('portfolio-theme-preference'); if (v === 'light' || v === 'dark' || v === 'system') mode = v; } catch (e) {}
+          var dark = mode === 'dark' || (mode === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          var r = document.documentElement;
+          r.setAttribute('data-theme', dark ? 'dark' : 'light');
+          r.setAttribute('data-theme-mode', mode);
+          r.style.colorScheme = dark ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+    </script>
+
     <!-- Google Fonts: Plus Jakarta Sans (Headings), Public Sans (Body), JetBrains Mono (Technical values) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <script type="module" crossorigin src="/assets/index-DOSiMpE5.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-BOm3R-0N.css">
+    <script type="module" crossorigin src="/assets/index-KNH3cIcx.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CkcE5oS9.css">
   </head>
   <body class="bg-[#FFFFFF] text-[#111111] antialiased selection:bg-[#EFF6FF] selection:text-[#2563EB]">
     <div id="root"></div>
