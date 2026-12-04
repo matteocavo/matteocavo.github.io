@@ -69,7 +69,8 @@ const KEYWORD_RULES: KeywordRule[] = [
     keywords: [
       'disponib', 'availab', 'assunzion', 'lavoro', 'full time', 'full-time',
       'part-time', 'remoto', 'remote', 'in-house', 'hire', 'opportunit'
-    ]
+    ],
+    excludeKeywords: ['llm', 'generativ', 'ai engineering', 'rag system', 'sistema rag']
   },
   { id: 'education_overview', keywords: ['laurea', 'universit', 'stud', 'dams', 'bologna', 'educat', 'accademi', 'formazion'] },
   {
@@ -98,7 +99,7 @@ const KEYWORD_RULES: KeywordRule[] = [
     keywords: ['llm', 'retrieval', 'ai engineering', 'rag system', 'sistema rag', 'generativa', 'generative ai', 'applicazioni ai'],
     excludeKeywords: ['ragioneria', 'deficit', 'rifiut', 'waste', 'ispra', 'certifica']
   },
-  { id: 'services_data_quality', keywords: ['qualita', 'quality', 'pulizia', 'bonifica', 'deduplic', 'cleansing'] },
+  { id: 'services_data_quality', keywords: ['qualita', 'quality', 'pulizia', 'bonifica', 'deduplic', 'cleansing', 'data analytics'] },
   {
     id: 'services_data_engineering',
     keywords: ['databricks', 'pyspark', 'spark', 'etl', 'elt', 'lakehouse', 'medallion', 'delta lake']
