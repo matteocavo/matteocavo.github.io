@@ -43,6 +43,7 @@ import {
   ShieldCheck,
   RefreshCw,
   Compass,
+  BrainCircuit,
   FileText,
   Briefcase,
   Award,
@@ -72,7 +73,7 @@ import {
 // =============================================================================
 const LOCKED_PROFILE_TEXT = {
   it: {
-    heroTag: 'DATA & BI ANALYST · BUSINESS INTELLIGENCE · AI & GENAI · ETL & AUTOMAZIONE · ADVANCED ANALYTICS',
+    heroTag: 'AI & DATA ENGINEER · DATA & BI ANALYST · BUSINESS INTELLIGENCE · AI & GENAI · ETL & AUTOMAZIONE · ADVANCED ANALYTICS',
     heroTitle: 'Trasformo i dati in insight chiari e decisioni efficaci.',
     heroP1: 'Professionista multidisciplinare con oltre 15 anni di esperienza internazionale tra digitale, creatività, content operations e dati, inclusi oltre cinque anni in Nielsen/Gracenote, con un percorso di specializzazione in Data Analytics, Business Intelligence e Data Engineering.',
     heroP2: 'Oggi sviluppo pipeline ETL/ELT, modelli dati e dashboard Power BI con Python, SQL, DuckDB e Databricks, integrando analisi statistica e machine learning applicato. Utilizzo inoltre strumenti AI e Generative AI come ChatGPT, Claude e Codex per sviluppo assistito, automazione dei workflow e supporto alle decisioni basate sui dati.',
@@ -85,6 +86,7 @@ const LOCKED_PROFILE_TEXT = {
     valueP1: 'Unisco competenze tecniche in Business Intelligence (Power BI, DAX), data engineering (SQL, Python, Databricks, ETL) e analisi statistica con una solida base di comunicazione visiva e storytelling strutturato.',
     valueP2: 'Non tratto le dashboard come semplice grafica. Le costruisco come strumenti analitici: domande chiare, logica pulita, layout leggibile e insight che supportano decisioni efficaci.',
     valueP3: 'La mia esperienza internazionale e multidisciplinare mi permette di collegare analisi, processi e strategia, traducendo dati complessi in insight concreti e azioni utili.',
+    valueP4: 'Progetto inoltre applicazioni di AI e workflow di GenAI, combinando LLM, RAG e calcolo deterministico con test, tracciabilità e solide pratiche di data engineering.',
     skillsTitle: 'Toolkit principale',
     certificationsTitle: 'Certificazioni e badge',
     contactTitle: 'Restiamo in contatto',
@@ -92,7 +94,7 @@ const LOCKED_PROFILE_TEXT = {
     btnGithub: 'Vedi GitHub',
     btnProjects: 'Esplora i progetti',
     currentFocus: 'Ruolo attuale',
-    currentFocusTitle: 'Data & Business Intelligence Analyst',
+    currentFocusTitle: 'AI & Data Engineer · Data & BI Analyst',
     currentFocusText: 'Business Intelligence, ETL e data modeling con Power BI, SQL, Python e Databricks per dashboard chiare, insight concreti e decisioni misurabili.',
     edge: 'Punto di forza',
     edgeText: 'Un profilo ibrido che unisce Business Intelligence, ETL e data modeling a una base solida di analisi statistica e machine learning applicato, oltre a visual design, ottimizzazione dei processi e comunicazione efficace per reporting orientato alle decisioni.',
@@ -103,7 +105,7 @@ const LOCKED_PROFILE_TEXT = {
     snapshotDashboardsLabel: 'Dashboard live'
   },
   en: {
-    heroTag: 'DATA & BI ANALYST · BUSINESS INTELLIGENCE · AI & GENAI · ETL & AUTOMATION · ADVANCED ANALYTICS',
+    heroTag: 'AI & DATA ENGINEER · DATA & BI ANALYST · BUSINESS INTELLIGENCE · AI & GENAI · ETL & AUTOMATION · ADVANCED ANALYTICS',
     heroTitle: 'Turning data into clear insights and effective decisions.',
     heroP1: 'Multidisciplinary professional with over 15 years of international experience across digital media, creative projects, content operations and data, including more than five years at Nielsen/Gracenote, followed by a focused transition into Data Analytics, Business Intelligence and Data Engineering.',
     heroP2: 'Today I build ETL/ELT pipelines, data models and Power BI dashboards using Python, SQL, DuckDB and Databricks, combining statistical analysis with applied machine learning. I also use AI and Generative AI tools such as ChatGPT, Claude and Codex for AI-assisted development, workflow automation and data-driven decision support.',
@@ -116,6 +118,7 @@ const LOCKED_PROFILE_TEXT = {
     valueP1: 'I combine technical work across Business Intelligence (Power BI, DAX), data engineering (SQL, Python, Databricks, ETL), and statistical analysis with a strong foundation in visual communication and structured storytelling.',
     valueP2: 'I do not treat dashboards as decoration. I build them as analytical tools: clear questions, clean logic, readable layout, and insight that supports effective decision-making.',
     valueP3: 'My international and multidisciplinary experience helps me connect analysis, processes, and strategy, translating complex data into concrete insight and useful action.',
+    valueP4: 'I also design AI applications and GenAI workflows, combining LLMs, RAG, and deterministic computation with testing, traceability, and reliable data engineering practices.',
     skillsTitle: 'Core toolkit',
     certificationsTitle: 'Certifications & badges',
     contactTitle: 'Let’s connect',
@@ -123,7 +126,7 @@ const LOCKED_PROFILE_TEXT = {
     btnGithub: 'View GitHub',
     btnProjects: 'Explore Projects',
     currentFocus: 'Current Role',
-    currentFocusTitle: 'Data & Business Intelligence Analyst',
+    currentFocusTitle: 'AI & Data Engineer · Data & BI Analyst',
     currentFocusText: 'Business Intelligence, ETL, and data modeling with Power BI, SQL, Python, and Databricks — building clear dashboards, concrete insight, and measurable decisions.',
     edge: 'Professional Edge',
     edgeText: 'A hybrid profile combining Business Intelligence, ETL, and data modeling with a solid foundation in statistical analysis and applied machine learning, alongside visual design, process optimization, and clear communication for decision-ready reporting.',
@@ -254,8 +257,8 @@ export default function App() {
     {
       sender: 'bot',
       text: siteLang === 'it'
-        ? 'Assistente Portfolio: poni una domanda libera o seleziona un caso studio o servizio qui sotto per approfondire pipeline, metriche, Power BI e Databricks.'
-        : 'Portfolio Assistant: ask any question or select a case study or service below to explore pipelines, metrics, Power BI, and Databricks.'
+        ? 'Assistente Portfolio: poni una domanda libera o seleziona un caso studio o servizio qui sotto per approfondire pipeline, metriche, Power BI, Databricks, AI Engineering e Generative AI.'
+        : 'Portfolio Assistant: ask any question or select a case study or service below to explore pipelines, metrics, Power BI, Databricks, AI Engineering, and Generative AI.'
     }
   ]);
   // Lightweight session context (Task 2.E): id of the last matched
@@ -778,6 +781,8 @@ export default function App() {
         return <RefreshCw className="w-5 h-5 text-[#2563EB]" />;
       case 'Compass':
         return <Compass className="w-5 h-5 text-[#2563EB]" />;
+      case 'BrainCircuit':
+        return <BrainCircuit className="w-5 h-5 text-[#2563EB]" />;
       default:
         return <Activity className="w-5 h-5 text-[#2563EB]" />;
     }
@@ -821,7 +826,7 @@ export default function App() {
                   {!isConstrainedSim && (
                     <span className="hidden sm:inline-flex items-center gap-1.5 text-xs text-[#475569] font-normal">
                       <span className="text-[#CBD5E1]" aria-hidden="true">/</span>
-                      <span>Data &amp; BI Analyst</span>
+                      <span>AI &amp; Data Engineer | Data &amp; BI Analyst</span>
                     </span>
                   )}
                 </a>
@@ -2046,7 +2051,7 @@ export default function App() {
                   </p>
                 </div>
 
-                {/* 6 Core Professional Service Categories Grid */}
+                {/* 7 Core Professional Service Categories Grid */}
                 <div className={`grid ${
                   isMobileSim
                     ? 'grid-cols-1 gap-5'
@@ -2061,7 +2066,8 @@ export default function App() {
                       'data-engineering': Database,
                       'data-quality-cleaning': ShieldCheck,
                       'reporting-automation': RefreshCw,
-                      'analytics-strategy': Compass
+                      'analytics-strategy': Compass,
+                      'ai-engineering-genai': BrainCircuit
                     }[service.id] || BarChart3;
 
                     return (
@@ -2104,7 +2110,7 @@ export default function App() {
                         {/* Tech pills & direct inquiry action */}
                         <div className="pt-3 border-t border-[#E2E8F0] min-w-0">
                           <div className="flex flex-wrap gap-1.5 mb-3 min-w-0">
-                            {service.technologies.slice(0, 4).map((tech) => (
+                            {service.technologies.slice(0, service.id === 'ai-engineering-genai' ? 5 : 4).map((tech) => (
                               <span
                                 key={tech}
                                 className="text-[10px] font-mono bg-[#F8FAFC] text-[#334155] px-2 py-0.5 rounded border border-[#E2E8F0] whitespace-nowrap"
@@ -2238,13 +2244,13 @@ export default function App() {
                   </h2>
                   <p className="text-xs sm:text-sm text-[#475569] mt-1">
                     {siteLang === 'it'
-                      ? 'Strutturate sui 4 pilastri analitici con verifiche pubbliche dirette.'
-                      : 'Organized across 4 analytical pillars with verifiable external credentials.'}
+                      ? 'Strutturate sui 5 pilastri analitici con verifiche pubbliche dirette.'
+                      : 'Organized across 5 analytical pillars with verifiable external credentials.'}
                   </p>
                 </div>
 
                 <div className={isMobileSim ? 'flex flex-col gap-6' : 'grid grid-cols-1 lg:grid-cols-12 gap-8 items-start'}>
-                  {/* Left Column: 4 Domain Skill Groups from data/profile.js */}
+                  {/* Left Column: 5 Domain Skill Groups from data/profile.js */}
                   <div className={`${isMobileSim ? 'w-full' : 'lg:col-span-7'} space-y-4`}>
                     <div
                       className="bg-[#FFFFFF] border border-[#E2E8F0] rounded-2xl p-5 shadow-2xs panel-card"
@@ -2309,6 +2315,21 @@ export default function App() {
                         {siteLang === 'it'
                           ? 'Metriche ROC-AUC, PR-AUC, F1-Score · Modelli trasparenti con baseline di controllo'
                           : 'ROC-AUC, PR-AUC, F1-Score metrics · Transparent models with control baselines'}
+                      </p>
+                    </div>
+
+                    <div
+                      className="bg-[#FFFFFF] border border-[#E2E8F0] rounded-2xl p-5 shadow-2xs panel-card"
+                      style={{ '--reveal-delay': '180ms' } as React.CSSProperties}
+                    >
+                      <h3 className="text-xs font-bold text-[#111111] uppercase tracking-wider mb-2">
+                        05. AI Engineering &amp; Generative AI
+                      </h3>
+                      <p className="text-sm font-semibold text-[#2563EB] mb-1">
+                        LLM Integration · Retrieval-Augmented Generation (RAG) · Multilingual Embeddings · Semantic Retrieval · FAISS · Sentence Transformers · FastAPI · WebSocket · React / TypeScript
+                      </p>
+                      <p className="text-xs text-[#64748B]">
+                        Deterministic-first Architectures · Grounding &amp; Source Attribution · Conversational Analytics · LLM API Integration · AI-assisted Development · Automated Evaluation · Regression Testing · Workflow Orchestration
                       </p>
                     </div>
                   </div>
@@ -2506,7 +2527,7 @@ export default function App() {
                   >
                     <div className="flex justify-between py-1 border-b border-[#E2E8F0]">
                       <span className="text-[#64748B]">{siteLang === 'it' ? 'Ruolo:' : 'Role:'}</span>
-                      <strong className="text-[#111111]">Data &amp; BI Analyst</strong>
+                      <strong className="text-[#111111]">AI &amp; Data Engineer | Data &amp; BI Analyst</strong>
                     </div>
                     <div className="flex justify-between py-1 border-b border-[#E2E8F0]">
                       <span className="text-[#64748B]">{siteLang === 'it' ? 'Sede:' : 'Location:'}</span>
@@ -2522,7 +2543,7 @@ export default function App() {
                     </div>
                     <div className="flex justify-between py-1">
                       <span className="text-[#64748B]">Focus:</span>
-                      <strong className="text-[#111111]">Power BI · Databricks · SQL · Python</strong>
+                      <strong className="text-[#111111]">Power BI · Databricks · SQL · Python · AI Engineering · LLM/RAG</strong>
                     </div>
                   </RevealCard>
 
@@ -2545,6 +2566,9 @@ export default function App() {
                     </p>
                     <p className="text-xs text-[#64748B] leading-relaxed">
                       {LOCKED_PROFILE_TEXT[siteLang].valueP3}
+                    </p>
+                    <p className="text-xs text-[#64748B] leading-relaxed mt-2.5">
+                      {LOCKED_PROFILE_TEXT[siteLang].valueP4}
                     </p>
                   </RevealCard>
                 </div>
@@ -2829,7 +2853,7 @@ export default function App() {
                             name="inquiry_type"
                             className="w-full text-xs px-3 py-2 rounded-xl border border-[#CBD5E1] bg-[#FFFFFF] text-[#111111] focus:outline-2 focus:outline-[#2563EB]"
                           >
-                            <option>{siteLang === 'it' ? 'Ruolo In-house (Data & BI Analyst)' : 'In-house Role (Data & BI Analyst)'}</option>
+                            <option>{siteLang === 'it' ? 'Ruolo In-house (AI & Data Engineer / Data & BI Analyst)' : 'In-house Role (AI & Data Engineer / Data & BI Analyst)'}</option>
                             <option>{siteLang === 'it' ? 'Sviluppo Dashboard Power BI & DAX' : 'Power BI & DAX Dashboard Project'}</option>
                             <option>{siteLang === 'it' ? 'Pipeline Databricks Lakehouse & ETL' : 'Databricks Lakehouse & ETL Pipeline'}</option>
                             <option>{siteLang === 'it' ? 'Data Quality & Bonifica Cataloghi' : 'Data Quality & Catalog Cleansing'}</option>
@@ -2875,7 +2899,7 @@ export default function App() {
             <footer className={`bg-[#111111] border-t border-[#222222] text-xs text-[#94A3B8] ${isMobileSim ? 'px-4 py-5' : 'px-6 lg:px-12 py-6'}`}>
               <div className="max-w-[1240px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
                 <p className="text-center sm:text-left">
-                  © Matteo Cavo — Portfolio Data &amp; BI Analyst
+                  © Matteo Cavo — Portfolio AI&nbsp;&amp;&nbsp;Data&nbsp;Engineer&nbsp;| Data&nbsp;&amp;&nbsp;BI&nbsp;Analyst
                 </p>
                 <div className="flex items-center gap-4">
                   <a href="https://github.com/matteocavo/matteocavo.github.io" target="_blank" rel="noreferrer" className="hover:text-white transition-colors">
