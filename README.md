@@ -23,9 +23,9 @@ Ogni progetto ha licenza, provenienza dei dati e limiti propri. L'applicazione s
 
 Professionista multidisciplinare con oltre 15 anni di esperienza internazionale tra progetti digitali, content operations, processi data-driven, analytics e sviluppo web.
 
-Oggi opero come **Data & Business Intelligence Analyst**, con focus su Business Intelligence, Data Engineering, ETL/ELT, automazione dei workflow e data quality, estendendo il mio percorso verso Advanced Analytics, Applied Machine Learning e l'uso professionale di strumenti AI & GenAI a supporto dello sviluppo e delle decisioni analitiche.
+Oggi sviluppo pipeline ETL/ELT, modelli dati e dashboard Power BI con Python, SQL, DuckDB e Databricks, integrando analisi statistica e machine learning applicato. Progetto inoltre applicazioni AI e sistemi RAG con ricerca semantica, integrazione LLM e risposte basate su fonti verificabili. Utilizzo strumenti di Generative AI come ChatGPT, Claude e Codex per sviluppo assistito, automazione dei workflow e supporto alle decisioni basate sui dati.
 
-Progetto inoltre applicazioni di AI e workflow di GenAI, combinando LLM, RAG e calcolo deterministico con test, tracciabilità e solide pratiche di data engineering. Il mio posizionamento attuale è **AI & Data Engineer | Data & BI Analyst**.
+Il mio posizionamento attuale è **AI & Data Engineer | Data & BI Analyst**.
 
 Ho oltre 5 anni di esperienza in un contesto enterprise presso **Nielsen/Gracenote** (Amsterdam), occupandomi di content operations e qualità dei metadata su cataloghi multimediali di grandi dimensioni per piattaforme internazionali come Netflix, Amazon Prime Video, Disney+, Sky, Mediaset Infinity e RAI. Questa esperienza in un ambiente fortemente data-driven ha rafforzato il mio interesse per come i dati possano guidare sviluppo e decisioni, portandomi naturalmente verso ETL, automazione e Business Intelligence.
 
@@ -33,9 +33,9 @@ Ho oltre 5 anni di esperienza in un contesto enterprise presso **Nielsen/Graceno
 
 *Multidisciplinary professional with 15+ years of international experience across digital projects, content operations, data-driven workflows, analytics, and web development.*
 
-*Today I work as a **Data & Business Intelligence Analyst**, focusing on Business Intelligence, Data Engineering, ETL/ELT, workflow automation, and data quality, while extending my analytical capabilities into Advanced Analytics, Applied Machine Learning, and the professional use of AI & GenAI tools to support development and analytical decision-making.*
+*Today, I develop ETL/ELT pipelines, data models and Power BI dashboards using Python, SQL, DuckDB and Databricks, integrating statistical analysis and applied machine learning. I also design AI applications and RAG systems with semantic retrieval, LLM integration and source-grounded responses. I use Generative AI tools such as ChatGPT, Claude and Codex for AI-assisted development, workflow automation and data-driven decision support.*
 
-*I also design AI applications and GenAI workflows, combining LLMs, RAG, and deterministic computation with testing, traceability, and reliable data engineering practices. My current positioning is **AI & Data Engineer | Data & BI Analyst**.*
+*My current positioning is **AI & Data Engineer | Data & BI Analyst**.*
 
 *I have 5+ years of experience in an enterprise environment at **Nielsen/Gracenote** (Amsterdam), focusing on content operations and metadata quality across large-scale media catalogs for international platforms including Netflix, Amazon Prime Video, Disney+, Sky, Mediaset Infinity, and RAI. Working in a strongly data-driven environment strengthened my interest in how data can guide better decisions, naturally leading me toward ETL, workflow automation, and Business Intelligence.*
 
@@ -61,7 +61,7 @@ Ho oltre 5 anni di esperienza in un contesto enterprise presso **Nielsen/Graceno
 
 ### AI & GenAI Workflows
 
-Structured prompting · Prompt refinement · LLM-assisted analytics · AI-assisted development · Workflow orchestration · Decision-support automation, applied hands-on with ChatGPT, Claude, Codex, Gemini, Google AI Studio, GitHub Copilot, Databricks Genie and Antigravity.
+`Structured Prompting` · `Prompt Refinement` · `LLM-assisted Analytics` · `AI-assisted Development` · `Workflow Orchestration` · `Decision-support Automation` · `ChatGPT` · `Claude` · `Codex` · `Gemini` · `Google AI Studio` · `GitHub Copilot` · `Databricks Genie` · `Antigravity`
 
 ---
 

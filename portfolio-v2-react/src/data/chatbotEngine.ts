@@ -93,6 +93,11 @@ const KEYWORD_RULES: KeywordRule[] = [
   },
   { id: 'projects_streaming_metadata', keywords: ['metadata', 'metadati', 'rewatch', 'completion', 'telemetr', 'sessioni'] },
   { id: 'services_power_bi', keywords: ['power bi', 'dax', 'star schema', 'power query', 'dashboard'] },
+  {
+    id: 'services_ai_engineering',
+    keywords: ['llm', 'retrieval', 'ai engineering', 'rag system', 'sistema rag', 'generativa', 'generative ai', 'applicazioni ai'],
+    excludeKeywords: ['ragioneria', 'deficit', 'rifiut', 'waste', 'ispra', 'certifica']
+  },
   { id: 'services_data_quality', keywords: ['qualita', 'quality', 'pulizia', 'bonifica', 'deduplic', 'cleansing'] },
   {
     id: 'services_data_engineering',

@@ -159,26 +159,26 @@ export const SERVICES_CATALOG: ServiceOffering[] = [
     technologies: ['Power BI', 'DAX', 'Power Query (M)', 'Data Modeling', 'Star Schema']
   },
   {
-    id: 'analytics-python-sql',
+    id: 'analytics-data-quality',
     iconName: 'Code2',
-    titleIt: 'Analisi Dati con Python & SQL',
-    titleEn: 'Data Analysis with SQL & Python',
-    summaryIt: 'Analisi esplorative e statistiche su dataset complessi per identificare trend, anomalie, relazioni strutturali e driver decisionali con codice riproducibile.',
-    summaryEn: 'Exploratory and inferential data analyses on complex datasets to isolate trends, structural anomalies, and operational drivers using fully reproducible code.',
-    targetAudience: 'Aziende e organizzazioni con dati distribuiti che richiedono risposte analitiche rigorose a problemi specifici.',
+    titleIt: 'Data Analytics, Python/SQL & Data Quality',
+    titleEn: 'Data Analytics, Python/SQL & Data Quality',
+    summaryIt: 'Analisi esplorative e statistiche su dataset complessi con Python e SQL, integrate con audit di qualità dei dati, normalizzazione automatizzata e validazione dello schema per garantire dataset affidabili e codice riproducibile.',
+    summaryEn: 'Exploratory and statistical analyses on complex datasets using Python and SQL, combined with data quality audits, automated normalization, and schema validation to ensure reliable datasets and reproducible code.',
+    targetAudience: "Aziende e team che necessitano di analisi rigorose su dati complessi, con audit di qualità integrato per garantire affidabilità dell'output e codice riproducibile.",
     deliverablesIt: [
-      'Script Python (Pandas/Polars) e query SQL modulari e documentate',
-      'Analisi statistica descrittiva e inferenziale con visualizzazioni mirate',
-      'Segmentazione coorti, correlazioni e identificazione anomalie',
-      'Report esecutivo sintetico orientato a decisioni strategiche'
+      'Audit dello schema e delle anomalie: valori nulli, cardinalità, coerenza dei tipi e regole di validazione',
+      'Script Python (Pandas) e query SQL per normalizzazione, deduplicazione fuzzy e pulizia auditable',
+      'Analisi esplorativa (EDA) con segmentazione, correlazioni e visualizzazioni mirate',
+      'Dataset bonificato, scorecard Data Quality con KPI di copertura e affidabilità, e report esecutivo'
     ],
     deliverablesEn: [
-      'Documented, modular Python scripts (Pandas/Polars) and robust SQL queries',
-      'Descriptive and inferential statistical analysis with targeted charts',
-      'Cohort segmentation, correlation analysis, and anomaly detection',
-      'Concise executive synthesis tailored to strategic decision-making'
+      'Schema and anomaly audit: null rates, cardinality, type consistency, and validation rule checks',
+      'Python (Pandas) scripts and SQL queries for normalization, fuzzy deduplication, and auditable cleansing',
+      'Exploratory analysis (EDA) with segmentation, correlation analysis, and targeted visualizations',
+      'Production-cleansed dataset, Data Quality scorecard with coverage and reliability KPIs, and executive report'
     ],
-    technologies: ['Python', 'SQL', 'Pandas', 'EDA', 'Statistical Analysis', 'Jupyter']
+    technologies: ['Python', 'SQL', 'Pandas', 'EDA', 'Data Quality', 'Schema Validation', 'Statistical Analysis', 'Jupyter', 'Catalog Ops']
   },
   {
     id: 'data-engineering',
@@ -201,28 +201,6 @@ export const SERVICES_CATALOG: ServiceOffering[] = [
       'Automated execution workflows with audit trails and quality validation'
     ],
     technologies: ['Databricks', 'Delta Lake', 'PySpark', 'Databricks SQL', 'ETL', 'APIs']
-  },
-  {
-    id: 'data-quality-cleaning',
-    iconName: 'ShieldCheck',
-    titleIt: 'Data Quality, Cleaning & Standardizzazione',
-    titleEn: 'Data Quality, Cleaning & Standardization',
-    summaryIt: 'Bonifica di cataloghi, metadati disordinati e dataset eterogenei con regole di validazione automatizzate, deduplicazione e metriche di conformità del dato.',
-    summaryEn: 'Cleansing messy catalogs, inconsistent metadata, and disparate data sources through automated schema validation, deduplication, and accuracy scoring.',
-    targetAudience: 'Piattaforme di contenuti, editori e reparti operations che gestiscono cataloghi ad alta frequenza di modifica.',
-    deliverablesIt: [
-      'Audit completo dello schema, valori nulli, anomalie e cardinalità',
-      'Script di normalizzazione tipi, deduplicazione fuzzy e validazione regole',
-      'Scorecard di Data Quality con KPI percentuali di copertura e affidabilità',
-      'Dataset bonificato pronto per l’integrazione nei sistemi a valle'
-    ],
-    deliverablesEn: [
-      'Comprehensive audit of schema consistency, null rates, and cardinality',
-      'Standardization scripts for type casting, deduplication, and rule validation',
-      'Data Quality scorecard with coverage, completeness, and validity KPIs',
-      'Production-cleansed dataset ready for downstream analytical consumption'
-    ],
-    technologies: ['Python', 'SQL', 'Data Quality', 'Schema Validation', 'Catalog Ops']
   },
   {
     id: 'reporting-automation',
@@ -299,9 +277,9 @@ export const CHATBOT_KNOWLEDGE_BASE: ChatbotQAItem[] = [
     triggerEn: 'Who is Matteo Cavo and what is his background?',
     category: 'background',
     responseIt:
-      'Matteo Cavo è un Data & Business Intelligence Analyst con oltre 15 anni di esperienza internazionale in analisi dati, operazioni su metadati enterprise e processi data-driven. Ha lavorato in contesti enterprise come Gracenote (Nielsen) supervisionando la qualità dei metadati di cataloghi multimediali per piattaforme come Netflix, Prime Video, Disney+ e Sky, prima di specializzarsi in pipeline analitiche su Databricks, modellazione Power BI, SQL e Python.',
+      'Matteo Cavo è un AI & Data Engineer | Data & Business Intelligence Analyst con oltre 15 anni di esperienza internazionale in analisi dati, operazioni su metadati enterprise e processi data-driven. Ha lavorato in contesti enterprise come Gracenote (Nielsen) supervisionando la qualità dei metadati di cataloghi multimediali per piattaforme come Netflix, Prime Video, Disney+ e Sky, prima di specializzarsi in pipeline analitiche su Databricks, modellazione Power BI, SQL e Python. Oggi progetta anche applicazioni AI e sistemi RAG con ricerca semantica, integrazione LLM e risposte ancorate alle fonti.',
     responseEn:
-      'Matteo Cavo is a Data & Business Intelligence Analyst with over 15 years of international experience across analytics, enterprise metadata operations, and complex data processes. His background includes work at Gracenote (Nielsen) ensuring metadata quality across large-scale media catalogs for Netflix, Amazon Prime Video, Disney+, and Sky, leading into advanced Lakehouse pipelines on Databricks, Power BI data modeling, SQL, and Python.',
+      'Matteo Cavo is an AI & Data Engineer | Data & Business Intelligence Analyst with over 15 years of international experience across analytics, enterprise metadata operations, and complex data processes. His background includes work at Gracenote (Nielsen) ensuring metadata quality across large-scale media catalogs for Netflix, Amazon Prime Video, Disney+, and Sky, leading into Databricks Lakehouse pipelines, Power BI data modeling, SQL, and Python. He also designs AI applications and RAG systems with semantic retrieval, LLM integration, and source-grounded responses.',
     actionLinks: [
       { labelIt: 'Leggi il profilo completo', labelEn: 'Read full profile', href: '#preview-about' },
       { labelIt: 'Scarica il CV', labelEn: 'Download CV', href: '#preview-contact' }
@@ -314,9 +292,9 @@ export const CHATBOT_KNOWLEDGE_BASE: ChatbotQAItem[] = [
     triggerEn: 'What technologies and tools does he specialize in?',
     category: 'skills',
     responseIt:
-      'Il suo toolkit principale si articola in 4 pilastri: (1) Business Intelligence: Power BI, DAX avanzato, Power Query, Star Schema modeling; (2) Data Engineering: Databricks, PySpark, Delta Lake, SQL avanzato, Python (Pandas/Polars), pipeline ETL; (3) Analisi Statistica: EDA, inferenza statistica, test di ipotesi; (4) Machine Learning Applicato: regressione, classificazione (scikit-learn, Random Forest), feature engineering.',
+      'Il suo toolkit principale si articola in 5 pilastri: (1) Business Intelligence: Power BI, DAX avanzato, Power Query, Star Schema modeling; (2) Data Engineering: Databricks, PySpark, Delta Lake, SQL avanzato, Python (Pandas/Polars), pipeline ETL; (3) Analisi Statistica & ML Applicato: EDA, inferenza statistica, regressione, classificazione (scikit-learn, Random Forest), feature engineering; (4) AI Engineering: sistemi RAG con ricerca semantica, integrazione LLM, architetture deterministiche e applicazioni Python/FastAPI; (5) AI & GenAI Workflows: prompting strutturato, sviluppo assistito da AI e automazione dei workflow analitici con ChatGPT, Claude, Codex e altri strumenti.',
     responseEn:
-      'His core toolkit is organized into 4 pillars: (1) Business Intelligence: Power BI, advanced DAX, Power Query, Star Schema data modeling; (2) Data Engineering: Databricks, PySpark, Delta Lake, advanced SQL, Python (Pandas/Polars), automated ETL; (3) Statistical Analysis: EDA, statistical inference, hypothesis testing; (4) Applied ML: classification, regression (scikit-learn, Random Forest), feature engineering.',
+      'His core toolkit spans 5 pillars: (1) Business Intelligence: Power BI, advanced DAX, Power Query, Star Schema data modeling; (2) Data Engineering: Databricks, PySpark, Delta Lake, advanced SQL, Python (Pandas/Polars), ETL pipelines; (3) Statistical Analysis & Applied ML: EDA, statistical inference, classification and regression (scikit-learn, Random Forest), feature engineering; (4) AI Engineering: RAG systems with semantic retrieval, LLM integration, deterministic architectures, and Python/FastAPI applications; (5) AI & GenAI Workflows: structured prompting, AI-assisted development, and analytical workflow automation using ChatGPT, Claude, Codex and other tools.',
     actionLinks: [
       { labelIt: 'Esplora le competenze', labelEn: 'Explore skills', href: '#preview-skills' }
     ],
@@ -456,14 +434,14 @@ export const CHATBOT_KNOWLEDGE_BASE: ChatbotQAItem[] = [
     triggerEn: 'What Data & Business Intelligence services do you offer?',
     category: 'services',
     responseIt:
-      'Offro soluzioni specializzate articolate su 6 direttrici professionali: (1) Dashboard Executive & Visual Analytics (Power BI & DAX); (2) Analisi Dati Esplorativa & Predittiva (Python & SQL); (3) Data Modeling & Pipeline Ingestion (Databricks Lakehouse); (4) Data Quality, Cleansing & Normalizzazione Cataloghi; (5) Automazione Reporting & Flussi Ricorrenti; (6) Strategia di Misurazione & Definizione KPI Decisionali.',
+      'Offro soluzioni specializzate articolate su 6 ambiti professionali: (1) Dashboard Executive & Visual Analytics (Power BI & DAX); (2) Data Analytics, Python/SQL & Data Quality (analisi, EDA e bonifica dati integrata); (3) Data Engineering & Pipeline Analytics (Databricks Lakehouse); (4) Automazione Reporting & Workflow Ricorrenti; (5) Strategia di Misurazione & KPI Decisionali; (6) AI Engineering: applicazioni AI, sistemi RAG e workflow LLM.',
     responseEn:
-      'I offer specialized technical solutions across 6 professional pillars: (1) Executive Dashboards & Visual Analytics (Power BI & DAX); (2) Exploratory & Predictive Data Analysis (Python & SQL); (3) Data Modeling & Ingestion Pipelines (Databricks Lakehouse); (4) Data Quality, Cleansing & Catalog Normalization; (5) Reporting Automation & Recurring Data Workflows; (6) Measurement Strategy & Decision-Ready KPI Design.',
+      'I offer specialised technical solutions across 6 professional areas: (1) Executive Dashboards & Visual Analytics (Power BI & DAX); (2) Data Analytics, Python/SQL & Data Quality (analysis, EDA and integrated data cleansing); (3) Data Engineering & Analytics Pipelines (Databricks Lakehouse); (4) Reporting Automation & Recurring Workflows; (5) Measurement Strategy & Decision-Ready KPI Design; (6) AI Engineering: AI applications, RAG systems, and LLM workflows.',
     actionLinks: [
       { labelIt: 'Esplora tutti i 6 Ambiti di Servizio', labelEn: 'Explore all 6 Service Capabilities', href: '#preview-services' },
       { labelIt: 'Invia una richiesta diretta', labelEn: 'Send a direct inquiry', href: '#preview-contact' }
     ],
-    followUps: ['services_power_bi', 'services_data_quality', 'services_data_engineering']
+    followUps: ['services_power_bi', 'services_ai_engineering', 'services_data_engineering']
   },
   {
     id: 'services_power_bi',
@@ -482,18 +460,33 @@ export const CHATBOT_KNOWLEDGE_BASE: ChatbotQAItem[] = [
   },
   {
     id: 'services_data_quality',
-    triggerIt: 'Come puoi aiutarmi a migliorare la qualità dei dati?',
-    triggerEn: 'How can you help improve data quality and catalog hygiene?',
+    triggerIt: 'Puoi combinare analisi dati Python/SQL con un audit di qualità dei dati?',
+    triggerEn: 'Can you combine Python/SQL data analysis with a data quality audit?',
     category: 'services',
     responseIt:
-      'Conduco audit approfonditi di integrità e coerenza dei dataset, implementando algoritmi di deduplicazione, entity resolution e riconciliazione tra sorgenti frammentate. Ho maturato una profonda esperienza sul campo supervisionando la qualità dei metadati di cataloghi multimediali enterprise a livello globale (Gracenote/Nielsen), garantendo dataset affidabili e pronti all\'uso analitico.',
+      'Certamente. Il servizio Data Analytics, Python/SQL & Data Quality unisce analisi esplorativa e statistica su dataset complessi con audit integrato di qualità: validazione dello schema, normalizzazione, deduplicazione fuzzy e scorecard di affidabilità. Questa combinazione garantisce che l’analisi parta da dati puliti e che i risultati siano verificabili e riproducibili. Ho maturato esperienza diretta supervisionando la qualità di cataloghi enterprise su larga scala (Gracenote/Nielsen).',
     responseEn:
-      'I perform thorough dataset integrity and consistency audits, deploying deduplication, entity resolution, and cross-source reconciliation routines. I built deep operational expertise managing metadata quality across large-scale global media catalogs (Gracenote/Nielsen), delivering clean, reliable datasets ready for reporting.',
+      'Certainly. The Data Analytics, Python/SQL & Data Quality service combines exploratory and statistical analysis on complex datasets with integrated quality auditing: schema validation, normalization, fuzzy deduplication, and reliability scorecards. This ensures that analysis starts from clean data and that results are verifiable and reproducible. I have hands-on experience supervising enterprise-scale catalog quality (Gracenote/Nielsen).',
     actionLinks: [
-      { labelIt: 'Dettagli servizio Data Quality', labelEn: 'Data Quality Service Details', href: '#preview-services' },
-      { labelIt: 'Discuti un caso di bonifica dati', labelEn: 'Discuss data cleansing', href: '#preview-contact' }
+      { labelIt: 'Dettagli servizio', labelEn: 'Service details', href: '#preview-services' },
+      { labelIt: 'Discuti un progetto dati', labelEn: 'Discuss a data project', href: '#preview-contact' }
     ],
     followUps: ['services_data_engineering', 'services_power_bi', 'projects_streaming_metadata']
+  },
+  {
+    id: 'services_ai_engineering',
+    triggerIt: 'Realizzi applicazioni AI e sistemi RAG con LLM?',
+    triggerEn: 'Do you build AI applications and RAG systems with LLMs?',
+    category: 'services',
+    responseIt:
+      'Sì. Progetto applicazioni AI e sistemi RAG con ricerca semantica multilingue, integrazione LLM e risposte ancorate a fonti verificabili. L’approccio deterministico-first garantisce test, tracciabilità e affidabilità dei risultati: i sistemi AI sono documentati e verificabili, non scatole nere. Costruisco backend con Python e FastAPI, interfacce React/TypeScript e integro analisi conversazionale su dati propri.',
+    responseEn:
+      'Yes. I design AI applications and RAG systems with multilingual semantic retrieval, LLM integration, and source-grounded responses. A deterministic-first approach ensures testing, traceability, and result reliability: AI systems are documented and verifiable, not black boxes. I build backends with Python and FastAPI, React/TypeScript interfaces, and integrate conversational analytics on proprietary data.',
+    actionLinks: [
+      { labelIt: 'Esplora il servizio AI Engineering', labelEn: 'Explore AI Engineering service', href: '#preview-services' },
+      { labelIt: 'Richiedi disponibilità', labelEn: 'Inquire for availability', href: '#preview-contact' }
+    ],
+    followUps: ['services_data_engineering', 'projects_rome', 'contact_options']
   },
   {
     id: 'services_data_engineering',
@@ -590,9 +583,9 @@ export const CHATBOT_KNOWLEDGE_BASE: ChatbotQAItem[] = [
     triggerEn: 'What is Matteo’s current work availability?',
     category: 'contact',
     responseIt:
-      'Matteo è disponibile per ruoli in-house (full-time o part-time, da remoto o con modalità ibrida) e per collaborazioni tecniche selezionate nei settori Business Intelligence (Power BI/DAX), Data Engineering (Databricks/PySpark/SQL) e data analytics.',
+      'Matteo è disponibile per ruoli in-house (full-time o part-time, da remoto o con modalità ibrida) e per collaborazioni tecniche selezionate nei settori Business Intelligence (Power BI/DAX), Data Engineering (Databricks/PySpark/SQL), Data Analytics e AI Engineering (applicazioni AI, sistemi RAG, workflow LLM).',
     responseEn:
-      'Matteo is available for in-house roles (full-time or part-time, remote or hybrid) as well as selected technical collaborations across Business Intelligence (Power BI/DAX), Data Engineering (Databricks/PySpark/SQL), and data analytics.',
+      'Matteo is available for in-house roles (full-time or part-time, remote or hybrid) as well as selected technical collaborations in Business Intelligence (Power BI/DAX), Data Engineering (Databricks/PySpark/SQL), Data Analytics, and AI Engineering (AI applications, RAG systems, LLM workflows).',
     actionLinks: [
       { labelIt: 'Invia una proposta o richiesta', labelEn: 'Send a proposal or inquiry', href: '#preview-contact' },
       { labelIt: 'Profilo LinkedIn', labelEn: 'LinkedIn Profile', href: 'https://www.linkedin.com/in/matteo-cavo/', isExternal: true }
@@ -634,9 +627,9 @@ export const CHATBOT_KNOWLEDGE_BASE: ChatbotQAItem[] = [
     triggerEn: 'Can I collaborate with Matteo on a project?',
     category: 'services',
     responseIt:
-      'S\u00ec, Matteo \u00e8 aperto a collaborazioni tecniche selezionate su Business Intelligence, Data Engineering e analytics, oltre a ruoli in-house. Il modo migliore per iniziare \u00e8 descrivere brevemente il progetto o l\'opportunit\u00e0 tramite il modulo contatti.',
+      'S\u00ec, Matteo \u00e8 aperto a collaborazioni tecniche selezionate su Business Intelligence, Data Engineering, Data Analytics e AI Engineering, oltre a ruoli in-house. Il modo migliore per iniziare \u00e8 descrivere brevemente il progetto o l\'opportunit\u00e0 tramite il modulo contatti.',
     responseEn:
-      'Yes, Matteo is open to selected technical collaborations in Business Intelligence, Data Engineering, and analytics, as well as in-house roles. The best way to start is a brief description of the project or opportunity through the contact form.',
+      'Yes, Matteo is open to selected technical collaborations in Business Intelligence, Data Engineering, Data Analytics, and AI Engineering, as well as in-house roles. The best way to start is a brief description of the project or opportunity through the contact form.',
     actionLinks: [
       { labelIt: 'Vai alla sezione contatti', labelEn: 'Go to contact section', href: '#preview-contact' },
       { labelIt: 'Profilo LinkedIn', labelEn: 'LinkedIn Profile', href: 'https://www.linkedin.com/in/matteo-cavo/', isExternal: true }
