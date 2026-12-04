@@ -267,6 +267,28 @@ export const SERVICES_CATALOG: ServiceOffering[] = [
       'Pragmatic step-by-step roadmap for phased implementation'
     ],
     technologies: ['KPI Design', 'Data Storytelling', 'Data Strategy', 'Governance']
+  },
+  {
+    id: 'ai-engineering-genai',
+    iconName: 'BrainCircuit',
+    titleIt: 'AI Engineering & Applicazioni di Generative AI',
+    titleEn: 'AI Engineering & Generative AI Applications',
+    summaryIt: 'Progettazione di applicazioni basate su AI e di workflow LLM/RAG che uniscono interazione in linguaggio naturale, recupero affidabile dei dati e logica di business deterministica, per ottenere risultati verificabili.',
+    summaryEn: 'Designing AI-powered applications and LLM/RAG workflows that combine natural-language interaction, reliable data retrieval, and deterministic business logic to deliver verifiable results.',
+    targetAudience: 'Team e organizzazioni che vogliono integrare assistenti AI e analisi conversazionale su dati propri, con risposte tracciabili e verificabili.',
+    deliverablesIt: [
+      'Assistenti basati su RAG con embedding multilingue, retrieval semantico e risposte ancorate alle fonti',
+      'Analisi conversazionale con LLM, calcolo deterministico e tracciabilità dei risultati',
+      'Backend e interfacce per applicazioni AI con Python, FastAPI, WebSocket e React/TypeScript',
+      'Valutazione, test automatici, tracciabilità e controlli di affidabilità per i workflow AI'
+    ],
+    deliverablesEn: [
+      'RAG-based assistants with multilingual embeddings, semantic retrieval, and source-grounded responses',
+      'LLM-powered conversational analytics with deterministic computation and result provenance',
+      'AI application backends and interfaces using Python, FastAPI, WebSocket, and React/TypeScript',
+      'Evaluation, automated testing, traceability, and reliability checks for AI workflows'
+    ],
+    technologies: ['Python', 'LLM / RAG', 'FastAPI', 'React / TypeScript', 'AI Engineering']
   }
 ];
 

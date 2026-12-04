@@ -1,4 +1,4 @@
-# Matteo Cavo: Data & Business Intelligence Analyst Portfolio
+# Matteo Cavo: AI & Data Engineer | Data & Business Intelligence Analyst Portfolio
 
 **Live:** https://matteocavo.github.io
 
@@ -25,6 +25,8 @@ Professionista multidisciplinare con oltre 15 anni di esperienza internazionale 
 
 Oggi opero come **Data & Business Intelligence Analyst**, con focus su Business Intelligence, Data Engineering, ETL/ELT, automazione dei workflow e data quality, estendendo il mio percorso verso Advanced Analytics, Applied Machine Learning e l'uso professionale di strumenti AI & GenAI a supporto dello sviluppo e delle decisioni analitiche.
 
+Progetto inoltre applicazioni di AI e workflow di GenAI, combinando LLM, RAG e calcolo deterministico con test, tracciabilità e solide pratiche di data engineering. Il mio posizionamento attuale è **AI & Data Engineer | Data & BI Analyst**.
+
 Ho oltre 5 anni di esperienza in un contesto enterprise presso **Nielsen/Gracenote** (Amsterdam), occupandomi di content operations e qualità dei metadata su cataloghi multimediali di grandi dimensioni per piattaforme internazionali come Netflix, Amazon Prime Video, Disney+, Sky, Mediaset Infinity e RAI. Questa esperienza in un ambiente fortemente data-driven ha rafforzato il mio interesse per come i dati possano guidare sviluppo e decisioni, portandomi naturalmente verso ETL, automazione e Business Intelligence.
 
 ---
@@ -32,6 +34,8 @@ Ho oltre 5 anni di esperienza in un contesto enterprise presso **Nielsen/Graceno
 *Multidisciplinary professional with 15+ years of international experience across digital projects, content operations, data-driven workflows, analytics, and web development.*
 
 *Today I work as a **Data & Business Intelligence Analyst**, focusing on Business Intelligence, Data Engineering, ETL/ELT, workflow automation, and data quality, while extending my analytical capabilities into Advanced Analytics, Applied Machine Learning, and the professional use of AI & GenAI tools to support development and analytical decision-making.*
+
+*I also design AI applications and GenAI workflows, combining LLMs, RAG, and deterministic computation with testing, traceability, and reliable data engineering practices. My current positioning is **AI & Data Engineer | Data & BI Analyst**.*
 
 *I have 5+ years of experience in an enterprise environment at **Nielsen/Gracenote** (Amsterdam), focusing on content operations and metadata quality across large-scale media catalogs for international platforms including Netflix, Amazon Prime Video, Disney+, Sky, Mediaset Infinity, and RAI. Working in a strongly data-driven environment strengthened my interest in how data can guide better decisions, naturally leading me toward ETL, workflow automation, and Business Intelligence.*
 
@@ -50,6 +54,10 @@ Ho oltre 5 anni di esperienza in un contesto enterprise presso **Nielsen/Graceno
 ### Advanced Analytics & Applied Machine Learning
 
 `scikit-learn` · `XGBoost` · `Regression` · `Classification` · `Decision Trees` · `Random Forest` · `Gradient Boosting` · `K-means` · `Feature Engineering` · `Statistical Inference & Hypothesis Testing` · `Cross-Validation` · `Model Evaluation (Precision, Recall, F1, ROC-AUC)`
+
+### AI Engineering & Generative AI
+
+`LLM Integration` · `Retrieval-Augmented Generation (RAG)` · `Multilingual Embeddings` · `Semantic Retrieval` · `FAISS` · `Sentence Transformers` · `FastAPI` · `WebSocket` · `React / TypeScript` · `Deterministic-first Architectures` · `Grounding & Source Attribution` · `Conversational Analytics` · `LLM API Integration` · `Automated Evaluation` · `Regression Testing` · `Workflow Orchestration`
 
 ### AI & GenAI Workflows
 
