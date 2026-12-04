@@ -73,7 +73,7 @@ import {
 // =============================================================================
 const LOCKED_PROFILE_TEXT = {
   it: {
-    heroTag: 'AI & DATA ENGINEER · DATA & BI ANALYST · BUSINESS INTELLIGENCE · AI & GENAI · ETL & AUTOMAZIONE · ADVANCED ANALYTICS',
+    heroTag: 'AI & DATA ENGINEER · DATA & BI ANALYST · AI & GENAI · ETL & AUTOMAZIONE · ADVANCED ANALYTICS',
     heroTitle: 'Trasformo i dati in insight chiari e decisioni efficaci.',
     heroP1: 'Professionista multidisciplinare con oltre 15 anni di esperienza internazionale tra digitale, creatività, content operations e dati, inclusi oltre cinque anni in Nielsen/Gracenote, con un percorso di specializzazione in Data Analytics, Business Intelligence e Data Engineering.',
     heroP2: 'Oggi sviluppo pipeline ETL/ELT, modelli dati e dashboard Power BI con Python, SQL, DuckDB e Databricks, integrando analisi statistica e machine learning applicato. Utilizzo inoltre strumenti AI e Generative AI come ChatGPT, Claude e Codex per sviluppo assistito, automazione dei workflow e supporto alle decisioni basate sui dati.',
@@ -105,7 +105,7 @@ const LOCKED_PROFILE_TEXT = {
     snapshotDashboardsLabel: 'Dashboard live'
   },
   en: {
-    heroTag: 'AI & DATA ENGINEER · DATA & BI ANALYST · BUSINESS INTELLIGENCE · AI & GENAI · ETL & AUTOMATION · ADVANCED ANALYTICS',
+    heroTag: 'AI & DATA ENGINEER · DATA & BI ANALYST · AI & GENAI · ETL & AUTOMATION · ADVANCED ANALYTICS',
     heroTitle: 'Turning data into clear insights and effective decisions.',
     heroP1: 'Multidisciplinary professional with over 15 years of international experience across digital media, creative projects, content operations and data, including more than five years at Nielsen/Gracenote, followed by a focused transition into Data Analytics, Business Intelligence and Data Engineering.',
     heroP2: 'Today I build ETL/ELT pipelines, data models and Power BI dashboards using Python, SQL, DuckDB and Databricks, combining statistical analysis with applied machine learning. I also use AI and Generative AI tools such as ChatGPT, Claude and Codex for AI-assisted development, workflow automation and data-driven decision support.',
