@@ -2244,8 +2244,8 @@ export default function App() {
                   </h2>
                   <p className="text-xs sm:text-sm text-[#475569] mt-1">
                     {siteLang === 'it'
-                      ? 'Strutturate sui 5 pilastri analitici con verifiche pubbliche dirette.'
-                      : 'Organized across 5 analytical pillars with verifiable external credentials.'}
+                      ? 'Organizzate in cinque aree di competenza.'
+                      : 'Organized into five areas of expertise.'}
                   </p>
                 </div>
 
