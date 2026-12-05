@@ -1,5 +1,36 @@
 [
   {
+    "name": "rome-public-transport-reliability",
+    "full_name": "matteocavo/rome-public-transport-reliability",
+    "description": "Analisi end-to-end su Databricks dell'affidabilità del trasporto pubblico di Roma e previsione del ritardo alla fermata successiva con dati GTFS e GTFS-Realtime. End-to-end Databricks lakehouse on Rome's GTFS and GTFS-Realtime feeds: transit reliability analysis and a historical next-stop delay model.",
+    "html_url": "https://github.com/matteocavo/rome-public-transport-reliability",
+    "topics": [
+      "data-analytics",
+      "data-engineering",
+      "databricks",
+      "delta-lake",
+      "gtfs",
+      "gtfs-realtime",
+      "machine-learning",
+      "mlflow",
+      "portfolio",
+      "public-transport",
+      "pyspark",
+      "python",
+      "spark",
+      "sql",
+      "transport-analytics"
+    ],
+    "stargazers_count": 1,
+    "updated_at": "2026-12-05T10:11:15Z",
+    "pushed_at": "2026-12-05T10:05:33Z",
+    "archived": false,
+    "fork": false,
+    "owner": {
+      "login": "matteocavo"
+    }
+  },
+  {
     "name": "fts-eu-grants-powerbi",
     "full_name": "matteocavo/fts-eu-grants-powerbi",
     "description": "Interactive Power BI analysis of EU grants to Italian beneficiaries (2020–2024), featuring DAX, Power Query, data quality validation and reproducible methodology.",
@@ -115,38 +146,7 @@
     ],
     "stargazers_count": 1,
     "updated_at": "2026-11-01T00:09:25Z",
-    "pushed_at": "2026-11-27T11:36:10Z",
-    "archived": false,
-    "fork": false,
-    "owner": {
-      "login": "matteocavo"
-    }
-  },
-  {
-    "name": "rome-public-transport-reliability",
-    "full_name": "matteocavo/rome-public-transport-reliability",
-    "description": "Analisi end-to-end su Databricks dell'affidabilità del trasporto pubblico di Roma e previsione del ritardo alla fermata successiva con dati GTFS e GTFS-Realtime.",
-    "html_url": "https://github.com/matteocavo/rome-public-transport-reliability",
-    "topics": [
-      "data-analytics",
-      "data-engineering",
-      "databricks",
-      "delta-lake",
-      "gtfs",
-      "gtfs-realtime",
-      "machine-learning",
-      "mlflow",
-      "portfolio",
-      "public-transport",
-      "pyspark",
-      "python",
-      "spark",
-      "sql",
-      "transport-analytics"
-    ],
-    "stargazers_count": 1,
-    "updated_at": "2026-10-31T23:14:14Z",
-    "pushed_at": "2026-12-04T15:02:25Z",
+    "pushed_at": "2026-12-05T10:05:43Z",
     "archived": false,
     "fork": false,
     "owner": {
