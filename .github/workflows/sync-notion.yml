@@ -8,9 +8,15 @@ on:
 permissions:
   contents: write
 
+# Never run two syncs at once; a queued run waits instead of being cancelled.
+concurrency:
+  group: sync-notion
+  cancel-in-progress: false
+
 jobs:
   sync:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
         with:
@@ -20,6 +26,9 @@ jobs:
         with:
           node-version: '22'
           cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            portfolio-v2-react/package-lock.json
 
       - run: npm ci
 
@@ -33,6 +42,17 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node scripts/fetch-github-repos.js
+
+      # Fail-closed gate: if the freshly synced JSON is not publishable, this
+      # step fails, the commit step below never runs and main keeps the last
+      # valid data. Warnings (e.g. a new GitHub URL) do not block the sync.
+      - name: Install validation dependencies
+        working-directory: portfolio-v2-react
+        run: npm ci
+
+      - name: Validate synced data (fail-closed)
+        working-directory: portfolio-v2-react
+        run: node scripts/validate-synced-data.mjs
 
       - name: Commit if changed
         run: |
