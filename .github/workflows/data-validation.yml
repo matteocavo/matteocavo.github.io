@@ -1,0 +1,46 @@
+# Validate portfolio data on pull requests to main.
+#
+# Runs the existing data tests against the canonical Notion export in the
+# repo-root data/ directory (written hourly by sync-notion.yml). The tests are
+# data-driven (exactly one Portfolio Flagship, canonical project slugs,
+# bilingual notes split), so legitimate Notion updates pass without editing
+# the tests. Read-only: no secrets, no Notion/GitHub API calls, no deploy.
+
+name: Data Validation
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: data-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate-data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: portfolio-v2-react
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: portfolio-v2-react/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Project data test (canonical data/projects.json)
+        run: node scripts/test-project-data.mjs
+
+      - name: Bilingual notes test
+        run: npm test
