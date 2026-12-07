@@ -211,7 +211,7 @@ This includes `images/matteo-profile.jpg` and its copy under
 `images/favicon-*.png` and their public copies. Personal biography, CV text,
 career history, identifying copy and creative writing are excluded wherever
 embedded, including this README, `data/profile.js`, `data/*.json`,
-`portfolio-v2-react/public/data/`, `portfolio-v2-react/src/data/`, HTML, app
+`portfolio-v2-react/src/data/`, HTML, app
 components and generated bundles. The surrounding reusable code remains MIT.
 
 Music, audio, album artwork, original artwork, books, creative writing and
