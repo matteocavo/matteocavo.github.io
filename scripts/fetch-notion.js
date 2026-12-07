@@ -28,17 +28,17 @@ async function fetchProjects() {
     return {
       id: page.id,
       title: p['Nome progetto']?.title?.[0]?.plain_text ?? '',
-      businessGoal: p['Business Goal']?.rich_text?.[0]?.plain_text ?? '',
-      businessGoalIt: p['Business Goal IT']?.rich_text?.[0]?.plain_text ?? '',
-      businessGoalEn: p['Business Goal EN']?.rich_text?.[0]?.plain_text ?? '',
+      businessGoal: p['Business Goal']?.rich_text?.map(t => t.plain_text).join('') ?? '',
+      businessGoalIt: p['Business Goal IT']?.rich_text?.map(t => t.plain_text).join('') ?? '',
+      businessGoalEn: p['Business Goal EN']?.rich_text?.map(t => t.plain_text).join('') ?? '',
       status: p['Status']?.status?.name ?? null,
       tools: p['Tools']?.multi_select?.map(t => t.name) ?? [],
       keyKPIs: p['Key KPIs']?.multi_select?.map(k => k.name) ?? [],
       github: p['GitHub']?.url ?? null,
       dashboard: p['Dashboard / Output ']?.url ?? null,
-      dataset: p['Dataset']?.rich_text?.[0]?.plain_text ?? '',
+      dataset: p['Dataset']?.rich_text?.map(t => t.plain_text).join('') ?? '',
       date: p['Date']?.date?.start ?? null,
-      notes: p['Notes / Insights']?.rich_text?.[0]?.plain_text ?? '',
+      notes: p['Notes / Insights']?.rich_text?.map(t => t.plain_text).join('') ?? '',
       image: p['Cover URL']?.url ?? githubOgImage(p['GitHub']?.url ?? null),
       // Phase 3 Priority 2: Portfolio Flagship checkbox controls which single
       // Portfolio Ready project the React frontend renders as the flagship

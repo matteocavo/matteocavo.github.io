@@ -136,6 +136,21 @@ function inferDashboardType(dashboardUrl: string | null): 'pdf' | 'live_powerbi'
   return 'internal';
 }
 
+/** Notion's "Notes / Insights" property sometimes carries both languages in a
+ * single rich-text field, each section led by its flag emoji (🇮🇹 .../🇬🇧 ...) —
+ * the convention used for the dati.gov.it publication note. Splits on the 🇬🇧
+ * marker so notesIt/notesEn each show only their own language instead of the
+ * full bilingual blob. Falls back to the untouched raw string for both when
+ * no 🇬🇧 marker is present, preserving existing single-language notes as-is. */
+function splitBilingualNotes(raw: string): { it: string; en: string } {
+  if (!raw) return { it: raw, en: raw };
+  const enMarkerIndex = raw.indexOf('🇬🇧');
+  if (enMarkerIndex === -1) return { it: raw, en: raw };
+  const it = raw.slice(0, enMarkerIndex).replace(/^🇮🇹\s*/, '').trim();
+  const en = raw.slice(enMarkerIndex).replace(/^🇬🇧\s*/, '').trim();
+  return { it: it || raw, en: en || raw };
+}
+
 export function buildProjects(realProjects: RealProjectRecord[]): NotionProjectData[] {
   return realProjects
     .filter((p) => p.status === 'Portfolio Ready')
@@ -154,8 +169,8 @@ export function buildProjects(realProjects: RealProjectRecord[]): NotionProjectD
         datasetIt: p.dataset,
         datasetEn: p.dataset,
         date: p.date,
-        notesIt: p.notes,
-        notesEn: p.notes,
+        notesIt: splitBilingualNotes(p.notes).it,
+        notesEn: splitBilingualNotes(p.notes).en,
         githubUrl: p.github,
         dashboardUrl,
         dashboardType: inferDashboardType(dashboardUrl),
