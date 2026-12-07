@@ -38,6 +38,7 @@
 // =============================================================================
 
 import { NotionProjectData, SecondaryRepoData, RawGithubRepo } from './portfolioData';
+import { splitBilingualNotes } from './bilingualNotes';
 import {
   computeTechCategoryStats,
   deriveHighlightCategory,
@@ -154,8 +155,8 @@ export function buildProjects(realProjects: RealProjectRecord[]): NotionProjectD
         datasetIt: p.dataset,
         datasetEn: p.dataset,
         date: p.date,
-        notesIt: p.notes,
-        notesEn: p.notes,
+        notesIt: splitBilingualNotes(p.notes).it,
+        notesEn: splitBilingualNotes(p.notes).en,
         githubUrl: p.github,
         dashboardUrl,
         dashboardType: inferDashboardType(dashboardUrl),

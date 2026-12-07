@@ -12,6 +12,7 @@ import { fetchLiveData, LiveData } from './data/liveData';
 import { copyText } from './data/clipboard';
 import { scrollProjectWhenReady } from './data/projectNavigation';
 import { PROJECT_EVIDENCE, formatVerifiedMetric } from './data/projectEvidence';
+import { OFFICIAL_RECOGNITION } from './data/officialRecognition';
 import {
   computeTechCategoryStats,
   getConciseProjectBadges,
@@ -634,6 +635,14 @@ export default function App() {
     if (!flagshipProject) return false;
     return filteredProjects.some((p) => p.id === flagshipProject.id);
   }, [filteredProjects, flagshipProject]);
+
+  // Third-party recognition (e.g. dati.gov.it National Open Data Catalog
+  // listing), keyed by githubUrl per OFFICIAL_RECOGNITION / projectEvidence's
+  // established pattern. Display-only; never implies certification or
+  // endorsement. Absent for any project without a reviewed entry.
+  const flagshipRecognition = flagshipProject
+    ? OFFICIAL_RECOGNITION[flagshipProject.githubUrl]
+    : undefined;
 
   // Other featured projects: all remaining matching projects, excluding
   // whichever project is currently selected as flagship.
@@ -1603,6 +1612,24 @@ export default function App() {
                         <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#EFF6FF] text-[#2563EB] border border-[#BFDBFE]">
                           {siteLang === 'it' ? 'Case Study in Evidenza' : 'Featured Case Study'}
                         </span>
+                        {/* Discreet, clickable reference to independent third-party
+                            recognition (e.g. dati.gov.it). Keyed by githubUrl via
+                            OFFICIAL_RECOGNITION; renders nothing when a project has
+                            no reviewed entry. Never implies certification or an
+                            institutional endorsement — wording comes verbatim from
+                            the reviewed data file, not generated here. */}
+                        {flagshipRecognition && (
+                          <a
+                            href={flagshipRecognition.sourceUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            title={siteLang === 'it' ? flagshipRecognition.dateIt : flagshipRecognition.dateEn}
+                            className="inline-flex items-center gap-1 text-[10px] font-mono px-2 py-0.5 rounded bg-[#DBEAFE] text-[#1D4ED8] border border-[#93C5FD] hover:border-[#1D4ED8] transition-colors"
+                          >
+                            <ExternalLink className="w-2.5 h-2.5" />
+                            {siteLang === 'it' ? flagshipRecognition.labelIt : flagshipRecognition.labelEn}
+                          </a>
+                        )}
                       </div>
                       <div className="flex items-center gap-2">
 
