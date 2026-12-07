@@ -26,15 +26,10 @@
 // their next page load — no JS rebuild required, and the frontend can never
 // get stuck permanently displaying a frozen snapshot.
 //
-// For local development, `public/data/projects.json` and
-// `public/data/github-repos.json` in this project are dev-time fixture
-// copies (Vite serves anything under `public/` verbatim at the site root,
-// in both `npm run dev` and `vite build`). They are refreshed from the
-// production repo's `data/*.json` for convenience, but they are NOT the
-// production source of truth — the deployed site must fetch from wherever
-// the production `data/*.json` files are actually published (see the
-// deployment note in the Phase 3 completion report for the one remaining
-// decision this still needs).
+// For local development and `vite preview`, the canonicalPortfolioData
+// plugin in vite.config.ts serves the same repo-root `data/*.json` files at
+// the same URLs (and copies them into dist/data/), so there is no separate
+// fixture copy that can drift from the Notion-synced data.
 // =============================================================================
 
 import { NotionProjectData, SecondaryRepoData, RawGithubRepo } from './portfolioData';
@@ -99,6 +94,7 @@ const CANONICAL_SLUG_BY_GITHUB_URL: Record<string, string> = {
   'https://github.com/matteocavo/rome-mobility-intelligence': 'rome-mobility-intelligence',
   'https://github.com/matteocavo/interview-copilot': 'interview-copilot',
   'https://github.com/matteocavo/fts-eu-grants': 'fts-eu-grants',
+  'https://github.com/matteocavo/fts-eu-grants-powerbi': 'fts-eu-grants',
   'https://github.com/dataciviclab/dataset-incubator/tree/main/candidates/fts-eu-grants': 'fts-eu-grants',
   'https://github.com/matteocavo/audience-segmentation-growth-intelligence': 'audience-segmentation-growth-intelligence',
   'https://github.com/dataciviclab/progetto-pilota': 'ispra-waste',
