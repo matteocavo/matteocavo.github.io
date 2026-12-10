@@ -1,3 +1,5 @@
+import type { OutputTypeKey } from './outputTypes';
+
 export interface NotionProjectData {
   id: string;
   titleIt: string;
@@ -14,6 +16,8 @@ export interface NotionProjectData {
   githubUrl: string;
   dashboardUrl: string | null;
   dashboardType: 'pdf' | 'live_powerbi' | 'internal' | null;
+  // Button type for dashboardUrl (Notion "Output Type", else inferred from the URL).
+  outputType?: OutputTypeKey | null;
   stars?: number;
   lastUpdated?: string;
   image: string;

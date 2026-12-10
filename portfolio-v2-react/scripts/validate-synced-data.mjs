@@ -96,7 +96,7 @@ if (records) {
     for (const field of ['businessGoalIt', 'businessGoalEn', 'dataset', 'notes']) {
       if (!isString(r[field])) error(`${label}: ${field} must be a string.`);
     }
-    for (const field of ['dashboard', 'image', 'date']) {
+    for (const field of ['dashboard', 'image', 'date', 'outputType']) {
       if (r[field] !== null && r[field] !== undefined && !isString(r[field])) error(`${label}: ${field} must be a string or null.`);
     }
   });
@@ -174,6 +174,20 @@ if (errors.length === 0) {
         if (!PROJECT_BUSINESS_OBJECTIVES_MAP[p.id]) {
           warn(`new or renamed GitHub URL ${p.githubUrl} has no canonical slug (id "${p.id}"): it is published, but without objective filters and with a generated deep link. Add it to CANONICAL_SLUG_BY_GITHUB_URL and PROJECT_BUSINESS_OBJECTIVES_MAP.`);
         }
+      }
+
+      // Notion "Output Type" (optional): never blocks; flags what the site will do differently.
+      const { OUTPUT_TYPES, outputTypeFromNotion, safeHttpUrl, isPowerBiUrl } = await server.ssrLoadModule('/src/data/outputTypes.ts');
+      for (const r of ready) {
+        const name = `project "${r.title}"`;
+        const declared = isNonEmptyString(r.outputType) ? r.outputType.trim() : null;
+        const type = outputTypeFromNotion(declared);
+        const url = safeHttpUrl(r.dashboard);
+        if (r.dashboard && !url) warn(`${name}: output URL is not an http(s) link, no output button is shown.`);
+        if (declared && !type) warn(`${name}: unknown Output Type "${declared}"; the button type is inferred from the URL.`);
+        if (type && !url) warn(`${name}: Output Type "${declared}" is set but there is no usable output URL, so no button is shown.`);
+        if (type === 'power_bi' && url && !isPowerBiUrl(url)) warn(`${name}: Output Type is Power BI but the URL is not a Power BI report; it is labelled "${OUTPUT_TYPES.power_bi.labelEn}" but not counted as a Power BI dashboard.`);
+        if (type && type !== 'power_bi' && isPowerBiUrl(url)) warn(`${name}: the URL is a Power BI report but Output Type is "${declared}"; it is still counted as a Power BI dashboard.`);
       }
     }
   } finally {

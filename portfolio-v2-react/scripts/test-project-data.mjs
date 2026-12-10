@@ -24,6 +24,25 @@ try {
   const ready = records.filter(r => r.status === 'Portfolio Ready');
   const projects = buildProjects(records);
   assert.equal(projects.length, ready.length);
+  // Output Type: Notion value when set, URL fallback otherwise; works with exports with or without the field.
+  const { resolveOutputType, safeHttpUrl, isPowerBiUrl } = await server.ssrLoadModule('/src/data/outputTypes.ts');
+  for (const record of ready) {
+    const [mapped] = buildProjects([record]);
+    assert.equal(mapped.dashboardUrl, safeHttpUrl(record.dashboard));
+    assert.equal(mapped.outputType, resolveOutputType(record.outputType, record.dashboard));
+  }
+  // The Power BI dashboard count stays tied to real Power BI reports, whatever the label.
+  assert.equal(projects.filter(p => p.dashboardType === 'live_powerbi').length, projects.filter(p => isPowerBiUrl(p.dashboardUrl)).length);
+  const sample = ready.find(r => isPowerBiUrl(r.dashboard));
+  const [relabelled] = buildProjects([{ ...sample, outputType: 'Web Platform' }]);
+  assert.equal(relabelled.outputType, 'web_platform');
+  assert.equal(relabelled.dashboardType, 'live_powerbi');
+  const [mislabelled] = buildProjects([{ ...sample, dashboard: 'https://explorer.example.org/', outputType: 'Power BI' }]);
+  assert.equal(mislabelled.outputType, 'power_bi');
+  assert.notEqual(mislabelled.dashboardType, 'live_powerbi');
+  const [unsafe] = buildProjects([{ ...sample, dashboard: 'javascript:alert(1)', outputType: 'Web Platform' }]);
+  assert.equal(unsafe.dashboardUrl, null);
+  assert.equal(unsafe.outputType, null);
   assert.equal(new Set(projects.map(p => p.id)).size, projects.length);
   assert.deepEqual(buildProjects([...records].reverse()).map(p => p.id).sort(), projects.map(p => p.id).sort());
   // Every project must resolve to a canonical slug (deep links, objective filters); a Notion GitHub URL change must fail here.

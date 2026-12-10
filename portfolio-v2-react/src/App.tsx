@@ -15,6 +15,8 @@ import { PROJECT_EVIDENCE, formatVerifiedMetric } from './data/projectEvidence';
 import { OFFICIAL_RECOGNITION } from './data/officialRecognition';
 import { localizedCover, SECONDARY_PROJECT_LINKS } from './data/projectMedia';
 import { ProjectNotes } from './components/ProjectNotes';
+import { ProjectDetailsModal } from './components/ProjectDetailsModal';
+import { outputTypeLabel } from './data/outputTypes';
 import {
   computeTechCategoryStats,
   deriveHighlightCategory,
@@ -396,6 +398,19 @@ export default function App() {
 
 
   const [lightboxZoomed, setLightboxZoomed] = useState(false);
+  // "Leggi di più / Read more" view; focus goes back to the button that opened it.
+  const [detailsProject, setDetailsProject] = useState<NotionProjectData | null>(null);
+  const detailsTriggerRef = useRef<HTMLElement | null>(null);
+  const openProjectDetails = (project: NotionProjectData, trigger: HTMLElement) => {
+    detailsTriggerRef.current = trigger;
+    setDetailsProject(project);
+  };
+  const closeProjectDetails = () => {
+    setDetailsProject(null);
+    const trigger = detailsTriggerRef.current;
+    detailsTriggerRef.current = null;
+    requestAnimationFrame(() => trigger?.focus({ preventScroll: true }));
+  };
   // Phase 4 §3: In-page CV PDF preview modal (replaces "open in new tab" as the
   // primary interaction). The URL is derived from siteLang at click time, not
   // re-read live inside the modal, so the preview always matches the language
@@ -1696,6 +1711,7 @@ export default function App() {
 
                           {/* Collapsible Methodology Drawer */}
                           <div className="mb-4">
+                            <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
                             <button
                               type="button"
                               onClick={() => setExpandedProjectId(expandedProjectId === flagshipProject.id ? null : flagshipProject.id)}
@@ -1708,6 +1724,16 @@ export default function App() {
                               </span>
                               {expandedProjectId === flagshipProject.id ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
                             </button>
+                            <button
+                              type="button"
+                              onClick={(e) => openProjectDetails(flagshipProject, e.currentTarget)}
+                              aria-haspopup="dialog"
+                              className="text-xs font-semibold text-[#2563EB] hover:text-[#1D4ED8] inline-flex items-center gap-1 cursor-pointer"
+                            >
+                              <span>{siteLang === 'it' ? 'Leggi di più' : 'Read more'}</span>
+                              <ArrowRight className="w-3.5 h-3.5" />
+                            </button>
+                            </div>
 
                             {expandedProjectId === flagshipProject.id && (
                               <div className="mt-2.5 p-3 bg-[#EFF6FF] border border-[#BFDBFE] rounded-xl text-xs text-[#334155] space-y-2 leading-relaxed">
@@ -1739,11 +1765,7 @@ export default function App() {
                             className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-white bg-[#2563EB] hover:bg-[#1D4ED8] rounded-lg transition-colors shadow-2xs"
                           >
                             <span>
-                              {flagshipProject.dashboardType === 'pdf'
-                                ? (siteLang === 'it' ? 'Dashboard PDF' : 'PDF Dashboard')
-                                : flagshipProject.dashboardType === 'live_powerbi'
-                                ? (siteLang === 'it' ? 'BI Live' : 'Live BI')
-                                : (siteLang === 'it' ? 'Vedi Output' : 'View Output')}
+                              {outputTypeLabel(flagshipProject.outputType, siteLang)}
                             </span>
                             <ExternalLink className="w-3 h-3" />
                           </a>
@@ -1900,6 +1922,7 @@ export default function App() {
 
                             {/* Collapsible Methodology Drawer */}
                             <div className="mb-3">
+                              <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
                               <button
                                 type="button"
                                 onClick={() => setExpandedProjectId(isExpanded ? null : project.id)}
@@ -1912,6 +1935,16 @@ export default function App() {
                                 </span>
                                 {isExpanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
                               </button>
+                              <button
+                                type="button"
+                                onClick={(e) => openProjectDetails(project, e.currentTarget)}
+                                aria-haspopup="dialog"
+                                className="text-xs font-semibold text-[#2563EB] hover:text-[#1D4ED8] inline-flex items-center gap-1 cursor-pointer"
+                              >
+                                <span>{siteLang === 'it' ? 'Leggi di più' : 'Read more'}</span>
+                                <ArrowRight className="w-3.5 h-3.5" />
+                              </button>
+                              </div>
 
                               {isExpanded && (
                                 <div className="mt-2 bg-[#EFF6FF] border border-[#BFDBFE] rounded-xl p-3 text-xs text-[#111111] space-y-2 leading-relaxed animate-in fade-in duration-200">
@@ -1970,9 +2003,7 @@ export default function App() {
                                       className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold text-white bg-[#2563EB] hover:bg-[#1D4ED8] rounded-lg transition-colors shadow-2xs whitespace-nowrap"
                                     >
                                       <span>
-                                        {project.dashboardType === 'pdf'
-                                          ? 'PDF'
-                                          : (siteLang === 'it' ? 'BI Live' : 'Live BI')}
+                                        {outputTypeLabel(project.outputType, siteLang)}
                                       </span>
                                       <ExternalLink className="w-3 h-3" />
                                     </a>
@@ -3199,6 +3230,10 @@ export default function App() {
               )}
             </div>
           </div>
+
+          {detailsProject && (
+            <ProjectDetailsModal project={detailsProject} lang={siteLang} onClose={closeProjectDetails} />
+          )}
 
           {/* Lightbox Modal for Uncropped High-Resolution Dashboard Inspection (Feature #4) */}
           {lightboxProject && (

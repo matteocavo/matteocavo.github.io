@@ -46,7 +46,10 @@ async function fetchProjects() {
       // is absent on a given page (e.g. a page that predates this checkbox
       // being added to the database), so `?? false` makes 'absent' and
       // 'unchecked' both resolve safely to false instead of to undefined.
-      isFlagship: p['Portfolio Flagship']?.checkbox ?? false
+      isFlagship: p['Portfolio Flagship']?.checkbox ?? false,
+      // Optional "Output Type" select (Power BI, Web Platform, Live Demo, PDF,
+      // Other): null when empty or absent; the site then infers it from the URL.
+      outputType: p['Output Type']?.select?.name ?? null
     };
   });
 

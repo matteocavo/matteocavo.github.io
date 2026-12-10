@@ -34,6 +34,7 @@
 
 import { NotionProjectData, SecondaryRepoData, RawGithubRepo } from './portfolioData';
 import { splitBilingualNotes } from './bilingualNotes';
+import { resolveOutputType, safeHttpUrl } from './outputTypes';
 import {
   computeTechCategoryStats,
   deriveHighlightCategory,
@@ -65,6 +66,9 @@ export interface RealProjectRecord {
   // production data/projects.json will not carry this field until that
   // patched script is committed, pushed, and the next hourly sync runs.
   isFlagship?: boolean;
+  // Notion "Output Type" select (optional): null when empty, absent in exports
+  // written before the field was synced.
+  outputType?: string | null;
 }
 
 interface RealGithubRepoRecord {
@@ -138,7 +142,8 @@ export function buildProjects(realProjects: RealProjectRecord[]): NotionProjectD
   return realProjects
     .filter((p) => p.status === 'Portfolio Ready')
     .map((p) => {
-      const dashboardUrl = p.dashboard || null;
+      // Only absolute http(s) links are used; anything else means no output button.
+      const dashboardUrl = safeHttpUrl(p.dashboard);
       const highlightCategoryIt = deriveHighlightCategory(p.tools, 'it');
       const highlightCategoryEn = deriveHighlightCategory(p.tools, 'en');
       return {
@@ -159,6 +164,7 @@ export function buildProjects(realProjects: RealProjectRecord[]): NotionProjectD
         githubUrl: p.github,
         dashboardUrl,
         dashboardType: inferDashboardType(dashboardUrl),
+        outputType: resolveOutputType(p.outputType, dashboardUrl),
         image: p.image,
         highlightCategory: highlightCategoryEn,
         highlightCategoryIt,
