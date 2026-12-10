@@ -101,7 +101,8 @@ const CANONICAL_SLUG_BY_GITHUB_URL: Record<string, string> = {
   'https://github.com/matteocavo/Quaero': 'quaero',
   'https://github.com/dataciviclab/openbdap-saldi-storico-stato': 'openbdap',
   'https://github.com/matteocavo/Streaming_Competitive_Benchmark': 'streaming-benchmark',
-  'https://github.com/matteocavo/streaming-metadata-analytics': 'streaming-metadata'
+  'https://github.com/matteocavo/streaming-metadata-analytics': 'streaming-metadata',
+  'https://github.com/dataciviclab/data-explorer': 'dataciviclab-platform'
 };
 
 /** The stable fallback flagship: identified by its real, canonical GitHub
