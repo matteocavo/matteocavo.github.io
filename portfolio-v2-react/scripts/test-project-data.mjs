@@ -17,8 +17,9 @@ try {
     const notes = splitBilingualNotes(record.notes);
     assert.equal(mapped.notesIt, notes.it);
     assert.equal(mapped.notesEn, notes.en);
-    assert.equal(mapped.datasetIt, record.dataset);
-    assert.equal(mapped.datasetEn, record.dataset);
+    const dataset = splitBilingualNotes(record.dataset);
+    assert.equal(mapped.datasetIt, dataset.it);
+    assert.equal(mapped.datasetEn, dataset.en);
   }
   const ready = records.filter(r => r.status === 'Portfolio Ready');
   const projects = buildProjects(records);

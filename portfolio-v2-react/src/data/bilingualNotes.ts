@@ -23,6 +23,14 @@
  *    ever dropped — but only behind an explicit "not translated" disclaimer,
  *    so it is never presented as if it were English prose.
  *
+ * Language sections: a flag alone on its own line (🇮🇹 or 🇬🇧, optionally
+ * followed on the next lines by that paragraph's text) opens a whole
+ * language section. Every following paragraph, marked or not, belongs to
+ * that language until the next flag-only line. This lets a fully bilingual
+ * note be written as "🇮🇹 / sections… / 🇬🇧 / sections…" without a flag on
+ * every paragraph, and without the untranslated notice. A flag followed by
+ * text on the same line keeps the per-paragraph behaviour described above.
+ *
  * When the text has no 🇮🇹/🇬🇧 markers at all, both outputs are the raw
  * string, unchanged — this is the pre-existing behaviour for every other
  * Notion-sourced project's Notes/Insights field and stays untouched here. */
@@ -39,18 +47,36 @@ export function splitBilingualNotes(raw: string): { it: string; en: string } {
     return { it: raw, en: raw };
   }
 
-  const paragraphs = raw.split('\n\n');
+  // A line holding only a flag starts a language section even when Notion
+  // separates it with a single line break: give it its own paragraph.
+  const paragraphs = raw
+    .replace(/\r\n/g, '\n')
+    .replace(/(^|\n)[ \t]*(🇮🇹|🇬🇧)[ \t]*(?=\n|$)/g, '\n\n$2\n\n')
+    .replace(/^\n+/, '')
+    .split(/\n{2,}/);
   const itParts: string[] = [];
   const enParts: string[] = [];
   const untranslated: string[] = [];
   let activeLang: 'it' | 'en' | null = null;
+  let section: 'it' | 'en' | null = null;
 
   for (const paragraph of paragraphs) {
     const trimmed = paragraph.trim();
-    if (trimmed.startsWith(IT_FLAG)) {
+    const [firstLine, ...rest] = trimmed.split('\n');
+    const sectionFlag = firstLine.trim() === IT_FLAG ? 'it' : firstLine.trim() === EN_FLAG ? 'en' : null;
+    if (sectionFlag) {
+      section = sectionFlag;
+      activeLang = sectionFlag;
+      const body = rest.join('\n').trim();
+      if (body) (sectionFlag === 'it' ? itParts : enParts).push(body);
+    } else if (section && !trimmed.startsWith(IT_FLAG) && !trimmed.startsWith(EN_FLAG)) {
+      (section === 'it' ? itParts : enParts).push(paragraph);
+    } else if (trimmed.startsWith(IT_FLAG)) {
+      section = null;
       activeLang = 'it';
       itParts.push(trimmed.slice(IT_FLAG.length).trim());
     } else if (trimmed.startsWith(EN_FLAG)) {
+      section = null;
       activeLang = 'en';
       enParts.push(trimmed.slice(EN_FLAG.length).trim());
     } else if (activeLang === null) {

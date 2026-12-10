@@ -13,8 +13,11 @@ import { copyText } from './data/clipboard';
 import { scrollProjectWhenReady } from './data/projectNavigation';
 import { PROJECT_EVIDENCE, formatVerifiedMetric } from './data/projectEvidence';
 import { OFFICIAL_RECOGNITION } from './data/officialRecognition';
+import { localizedCover, SECONDARY_PROJECT_LINKS } from './data/projectMedia';
+import { ProjectNotes } from './components/ProjectNotes';
 import {
   computeTechCategoryStats,
+  deriveHighlightCategory,
   getConciseProjectBadges,
   projectMatchesTechFilter
 } from './data/techCategories';
@@ -1605,9 +1608,7 @@ export default function App() {
                       <div className="flex items-center gap-2">
                         <span className="w-2.5 h-2.5 rounded-full bg-[#10B981]" />
                         <span className="text-xs font-bold text-[#111111] uppercase tracking-wider font-mono">
-                          {siteLang === 'it'
-                            ? flagshipProject.highlightCategoryIt ?? flagshipProject.highlightCategory
-                            : flagshipProject.highlightCategoryEn ?? flagshipProject.highlightCategory}
+                          {deriveHighlightCategory(flagshipProject.tools, siteLang, 3)}
                         </span>
                         <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#EFF6FF] text-[#2563EB] border border-[#BFDBFE]">
                           {siteLang === 'it' ? 'Case Study in Evidenza' : 'Featured Case Study'}
@@ -1639,9 +1640,14 @@ export default function App() {
 
                     <div className={isMobileSim ? 'flex flex-col' : 'grid grid-cols-1 lg:grid-cols-12 gap-0'}>
                       {/* Left: Uncropped Real Screenshot in Light Neutral Container */}
-                      <div className={`${isMobileSim ? 'w-full' : 'lg:col-span-7'} bg-[#F8FAFC] p-4 sm:p-6 flex items-center justify-center relative group border-b lg:border-b-0 lg:border-r border-[#E2E8F0]`}>
+                      <div className={`${isMobileSim ? 'w-full' : 'lg:col-span-7'} bg-[#F8FAFC] p-4 sm:p-6 flex flex-col sm:flex-row items-center justify-center relative group border-b lg:border-b-0 lg:border-r border-[#E2E8F0]`}>
                         <img
-                          src={flagshipProject.image}
+                          key={`${flagshipProject.id}-${siteLang}`}
+                          src={localizedCover(flagshipProject.image, siteLang)}
+                          onError={(e) => {
+                            // Language sibling missing: fall back to the Notion cover.
+                            if (e.currentTarget.src !== flagshipProject.image) e.currentTarget.src = flagshipProject.image;
+                          }}
                           alt={`${flagshipProject.titleEn} uncropped dashboard preview`}
                           loading="lazy"
                           className="w-full h-auto max-h-[420px] object-contain rounded-xl border border-[#CBD5E1] cursor-pointer shadow-sm hover:shadow-md transition-shadow bg-[#FFFFFF]"
@@ -1650,7 +1656,8 @@ export default function App() {
                         <button
                           type="button"
                           onClick={() => setLightboxProject(flagshipProject)}
-                          className="absolute bottom-6 right-6 px-3 py-1.5 rounded-lg bg-[#FFFFFF]/95 hover:bg-[#FFFFFF] text-[#111111] text-[11px] font-semibold border border-[#CBD5E1] hover:border-[#2563EB] flex items-center gap-1.5 cursor-pointer shadow-sm transition-all"
+                          // Below sm the button sits under the cover so it never hides the screenshot's footer.
+                          className="mt-3 self-end sm:mt-0 sm:self-auto sm:absolute sm:bottom-6 sm:right-6 px-3 py-1.5 rounded-lg bg-[#FFFFFF]/95 hover:bg-[#FFFFFF] text-[#111111] text-[11px] font-semibold border border-[#CBD5E1] hover:border-[#2563EB] flex items-center gap-1.5 cursor-pointer shadow-sm transition-all"
                         >
                           <Maximize2 className="w-3.5 h-3.5 text-[#2563EB]" />
                           <span>{siteLang === 'it' ? 'Schermo intero' : 'Zoom Fullscreen'}</span>
@@ -1704,7 +1711,7 @@ export default function App() {
                             {expandedProjectId === flagshipProject.id && (
                               <div className="mt-2.5 p-3 bg-[#EFF6FF] border border-[#BFDBFE] rounded-xl text-xs text-[#334155] space-y-2 leading-relaxed">
                                 <p><strong>{siteLang === 'it' ? 'Dataset:' : 'Dataset:'}</strong> {siteLang === 'it' ? flagshipProject.datasetIt : flagshipProject.datasetEn}</p>
-                                <p className="whitespace-pre-line text-[11px]">{siteLang === 'it' ? flagshipProject.notesIt : flagshipProject.notesEn}</p>
+                                <ProjectNotes text={siteLang === 'it' ? flagshipProject.notesIt : flagshipProject.notesEn} />
                               </div>
                             )}
                           </div>
@@ -1719,28 +1726,40 @@ export default function App() {
                               </span>
                             ))}
                           </div>
-                          <div className="flex items-center gap-2">
+                          <div className="flex flex-wrap items-center gap-2">
                             {flagshipProject.dashboardUrl && (
                               <a
                                 href={flagshipProject.dashboardUrl}
                                 target="_blank"
-                                rel="noreferrer"
+                                rel="noopener noreferrer"
                                 className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-white bg-[#2563EB] hover:bg-[#1D4ED8] rounded-lg transition-colors shadow-2xs"
                               >
                                 <span>
                                   {flagshipProject.dashboardType === 'pdf'
                                     ? (siteLang === 'it' ? 'Dashboard PDF' : 'PDF Dashboard')
                                     : flagshipProject.dashboardType === 'live_powerbi'
-                                    ? (siteLang === 'it' ? 'Dashboard Live' : 'Live Dashboard')
+                                    ? (siteLang === 'it' ? 'BI Live' : 'Live BI')
                                     : (siteLang === 'it' ? 'Vedi Output' : 'View Output')}
                                 </span>
                                 <ExternalLink className="w-3 h-3" />
                               </a>
                             )}
+                            {(SECONDARY_PROJECT_LINKS[flagshipProject.githubUrl] ?? []).map((link) => (
+                              <a
+                                key={link.url}
+                                href={link.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-[#1D4ED8] bg-[#FFFFFF] border border-[#93C5FD] hover:bg-[#EFF6FF] rounded-lg transition-colors"
+                              >
+                                <span>{siteLang === 'it' ? link.labelIt : link.labelEn}</span>
+                                <ExternalLink className="w-3 h-3" />
+                              </a>
+                            ))}
                             <a
                               href={flagshipProject.githubUrl}
                               target="_blank"
-                              rel="noreferrer"
+                              rel="noopener noreferrer"
                               className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-[#111111] bg-[#F8FAFC] border border-[#CBD5E1] hover:bg-[#EFF6FF] rounded-lg transition-colors"
                             >
                               <Github className="w-3.5 h-3.5" />
@@ -3237,7 +3256,11 @@ export default function App() {
                 {/* Lightbox Image Container: Preserves 100% uncropped aspect ratio and labels */}
                 <div className="flex-1 bg-[#0A0A0A] p-3 sm:p-5 flex items-center justify-center overflow-auto no-scrollbar relative min-h-[300px]">
                   <img
-                    src={lightboxProject.image}
+                    key={`${lightboxProject.id}-${siteLang}`}
+                    src={localizedCover(lightboxProject.image, siteLang)}
+                    onError={(e) => {
+                      if (e.currentTarget.src !== lightboxProject.image) e.currentTarget.src = lightboxProject.image;
+                    }}
                     alt={lightboxProject.titleEn}
                     onClick={() => setLightboxZoomed((prev) => !prev)}
                     className={`rounded-lg border border-[#2E2E2E] shadow-2xl transition-all duration-200 ${
