@@ -18,6 +18,10 @@ export interface NotionProjectData {
   dashboardType: 'pdf' | 'live_powerbi' | 'internal' | null;
   // Button type for dashboardUrl (Notion "Output Type", else inferred from the URL).
   outputType?: OutputTypeKey | null;
+  // Notion page id (persistent identity), deep-link aliases and resolved Business Objectives.
+  notionId?: string;
+  aliases?: string[];
+  businessObjectives?: BusinessObjectiveId[];
   stars?: number;
   lastUpdated?: string;
   image: string;

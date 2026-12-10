@@ -96,7 +96,8 @@ if (records) {
     for (const field of ['businessGoalIt', 'businessGoalEn', 'dataset', 'notes']) {
       if (!isString(r[field])) error(`${label}: ${field} must be a string.`);
     }
-    for (const field of ['dashboard', 'image', 'date', 'outputType']) {
+    if (r.businessObjectives !== undefined && !isStringArray(r.businessObjectives)) error(`${label}: businessObjectives must be an array of strings.`);
+    for (const field of ['dashboard', 'image', 'date', 'outputType', 'slug']) {
       if (r[field] !== null && r[field] !== undefined && !isString(r[field])) error(`${label}: ${field} must be a string or null.`);
     }
   });
@@ -130,12 +131,35 @@ if (repos) {
   });
 }
 
+// Previous published export: used for the public-id comparison and the shrink check.
+let baselineText = null;
+if (records && ready.length > 0) {
+  try {
+    baselineText = process.env.SYNC_BASELINE_FILE
+      ? readFileSync(process.env.SYNC_BASELINE_FILE, 'utf8')
+      : execFileSync('git', ['show', 'HEAD:data/projects.json'], { cwd: REPO_ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+  } catch {
+    notice('no previous export available, project count and public ids not compared.');
+  }
+}
+let previousRecords = null;
+if (baselineText) {
+  try {
+    const parsed = JSON.parse(baselineText);
+    if (Array.isArray(parsed)) previousRecords = parsed.filter((r) => r && typeof r === 'object');
+    else notice('previous export is not an array, project count and public ids not compared.');
+  } catch {
+    notice('previous export is not valid JSON, project count and public ids not compared.');
+  }
+}
+
 // --- 2. Same transformation the site runs (only if the structure is sound) ---
 if (errors.length === 0) {
   const server = await createServer({ root: APP_ROOT, logLevel: 'error', server: { middlewareMode: true }, appType: 'custom' });
   try {
-    const { fetchLiveData, slugForGithubUrl } = await server.ssrLoadModule('/src/data/liveData.ts');
-    const { PROJECT_BUSINESS_OBJECTIVES_MAP } = await server.ssrLoadModule('/src/data/portfolioData.ts');
+    const { fetchLiveData } = await server.ssrLoadModule('/src/data/liveData.ts');
+    const { BUSINESS_OBJECTIVES } = await server.ssrLoadModule('/src/data/portfolioData.ts');
+    const { resolveProjectIdentities } = await server.ssrLoadModule('/src/data/projectIdentity.ts');
 
     // Feed fetchLiveData the local files instead of the network, so the check
     // exercises exactly the code path the browser runs.
@@ -165,15 +189,47 @@ if (errors.length === 0) {
       if (dupIds.length) error(`duplicate project ids after transformation: ${[...new Set(dupIds)].join(', ')}`);
       if (live.projects.length !== ready.length) error(`the site would show ${live.projects.length} projects, the export has ${ready.length} "${READY}" projects.`);
 
+      // Flagship: compare Notion record identities (the same resolver the site uses for ids).
       const declared = ready.find((r) => r.isFlagship === true);
-      const declaredId = declared ? slugForGithubUrl(declared.github) : null;
       if (!live.flagship) error('the site would show no flagship project.');
-      else if (declaredId && live.flagship.id !== declaredId) error(`the site would show "${live.flagship.id}" as flagship, Notion declares "${declaredId}".`);
+      else if (declared && live.flagship.notionId !== declared.id) error(`the site would show "${live.flagship.id}" as flagship, Notion declares "${declared.title}".`);
+
+      // Identity (projectIdentity.ts): invalid, reserved or duplicate Slugs block; generated ids only warn.
+      const identities = resolveProjectIdentities(ready.map((r) => ({ id: r.id, github: r.github, slug: r.slug })));
+      const knownObjectives = new Set(BUSINESS_OBJECTIVES.filter((o) => o.id !== 'ALL').map((o) => o.labelEn.trim().toLowerCase()));
+      for (const r of ready) {
+        const identity = identities.get(r.id);
+        for (const e of identity.errors) error(`project "${r.title}": ${e}`);
+        for (const w of identity.warnings) warn(`project "${r.title}": ${w}`);
+        const unknown = (Array.isArray(r.businessObjectives) ? r.businessObjectives : []).filter((name) => isString(name) && !knownObjectives.has(name.trim().toLowerCase()));
+        if (unknown.length) warn(`project "${r.title}": unknown Business Objectives ignored: ${unknown.join(', ')}.`);
+      }
+      // Deep links: every id and alias must point to exactly one project (the resolver guarantees it; this is the gate).
+      const linkOwner = new Map();
+      for (const p of live.projects) for (const link of [p.id, ...(p.aliases ?? [])]) {
+        if (linkOwner.has(link) && linkOwner.get(link) !== p.id) error(`deep link "#${link}" would point to both "${linkOwner.get(link)}" and "${p.id}".`);
+        else linkOwner.set(link, p.id);
+      }
+
+      // Public id changes, compared with the previous export by Notion page id: warning only, no redirect.
+      if (previousRecords) {
+        const previousReady = previousRecords.filter((r) => r.status === READY && isNonEmptyString(r.id));
+        const before = resolveProjectIdentities(previousReady.map((r) => ({ id: r.id, github: r.github, slug: r.slug })));
+        for (const p of live.projects) {
+          const old = before.get(p.notionId);
+          if (!old) continue;
+          const name = `project "${p.titleEn}"`;
+          if (old.slug !== p.id) {
+            const kept = p.aliases?.includes(old.slug);
+            warn(`${name}: public id changed from "#${old.slug}" to "#${p.id}"${kept ? `; "#${old.slug}" still opens it as an alias` : `; links to "#${old.slug}" will no longer open it (no automatic redirect)`}.`);
+          }
+          const lost = old.aliases.filter((a) => a !== p.id && !(p.aliases ?? []).includes(a));
+          if (lost.length) warn(`${name}: deep-link aliases no longer served: ${lost.map((a) => `#${a}`).join(', ')}.`);
+        }
+      }
 
       for (const p of live.projects) {
-        if (!PROJECT_BUSINESS_OBJECTIVES_MAP[p.id]) {
-          warn(`new or renamed GitHub URL ${p.githubUrl} has no canonical slug (id "${p.id}"): it is published, but without objective filters and with a generated deep link. Add it to CANONICAL_SLUG_BY_GITHUB_URL and PROJECT_BUSINESS_OBJECTIVES_MAP.`);
-        }
+        if (!p.businessObjectives?.length) warn(`project "${p.titleEn}" (id "${p.id}") has no Business Objectives: it is listed under "All" only.`);
       }
 
       // Notion "Output Type" (optional): never blocks; flags what the site will do differently.
@@ -196,24 +252,10 @@ if (errors.length === 0) {
 }
 
 // --- 3. Shrink check against the last published export ----------------------
-if (records && ready.length > 0) {
-  let baselineText = null;
-  try {
-    baselineText = process.env.SYNC_BASELINE_FILE
-      ? readFileSync(process.env.SYNC_BASELINE_FILE, 'utf8')
-      : execFileSync('git', ['show', 'HEAD:data/projects.json'], { cwd: REPO_ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
-  } catch {
-    notice('no previous export available, project count not compared.');
-  }
-  if (baselineText) {
-    try {
-      const previous = JSON.parse(baselineText).filter((r) => r && r.status === READY).length;
-      if (previous > 0 && ready.length < previous * SHRINK_WARNING_RATIO) {
-        warn(`"${READY}" projects dropped from ${previous} to ${ready.length}. If unintended, check the Notion statuses and the integration's access before the next sync.`);
-      }
-    } catch {
-      notice('previous export is not valid JSON, project count not compared.');
-    }
+if (previousRecords && ready.length > 0) {
+  const previous = previousRecords.filter((r) => r.status === READY).length;
+  if (previous > 0 && ready.length < previous * SHRINK_WARNING_RATIO) {
+    warn(`"${READY}" projects dropped from ${previous} to ${ready.length}. If unintended, check the Notion statuses and the integration's access before the next sync.`);
   }
 }
 

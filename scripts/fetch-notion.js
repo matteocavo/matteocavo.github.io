@@ -49,7 +49,11 @@ async function fetchProjects() {
       isFlagship: p['Portfolio Flagship']?.checkbox ?? false,
       // Optional "Output Type" select (Power BI, Web Platform, Live Demo, PDF,
       // Other): null when empty or absent; the site then infers it from the URL.
-      outputType: p['Output Type']?.select?.name ?? null
+      outputType: p['Output Type']?.select?.name ?? null,
+      // Optional "Slug" (Text) and "Business Objectives" (Multi-select): the site
+      // resolves ids and filters from them (portfolio-v2-react/src/data/projectIdentity.ts).
+      slug: p['Slug']?.rich_text?.map(t => t.plain_text).join('').trim() || null,
+      businessObjectives: p['Business Objectives']?.multi_select?.map(o => o.name) ?? []
     };
   });
 

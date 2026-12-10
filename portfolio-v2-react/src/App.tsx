@@ -9,6 +9,7 @@ import {
   VERIFIED_PROJECT_METRICS
 } from './data/portfolioData';
 import { fetchLiveData, LiveData } from './data/liveData';
+import { findByPublicId } from './data/projectIdentity';
 import { copyText } from './data/clipboard';
 import { scrollProjectWhenReady } from './data/projectNavigation';
 import { PROJECT_EVIDENCE, formatVerifiedMetric } from './data/projectEvidence';
@@ -526,10 +527,12 @@ export default function App() {
       let id: string;
       try { id = decodeURIComponent(window.location.hash.slice(1)); }
       catch { return; }
-      if (!liveData.projects.some(p => p.id === id)) return;
+      // A hash may be a project's id or one of its aliases (e.g. an older generated id).
+      const project = findByPublicId(liveData.projects, id);
+      if (!project) return;
       setActiveFilterTag('ALL');
       setActiveObjectiveFilter('ALL');
-      setPendingProjectId(id);
+      setPendingProjectId(project.id);
     };
     navigate();
     window.addEventListener('hashchange', navigate);
@@ -547,8 +550,9 @@ export default function App() {
     let id: string;
     try { id = decodeURIComponent(window.location.hash.slice(1)); }
     catch { return; }
-    if (liveData?.projects.some(p => p.id === id) && document.getElementById(id)) {
-      setPendingProjectId(id);
+    const project = liveData ? findByPublicId(liveData.projects, id) : undefined;
+    if (project && document.getElementById(project.id)) {
+      setPendingProjectId(project.id);
     }
   }, [siteLang, liveData]);
 
@@ -635,7 +639,8 @@ export default function App() {
       const techMatch = projectMatchesTechFilter(p.tools, activeFilterTag);
 
       // 2. Business Objective filter
-      const objectives = PROJECT_BUSINESS_OBJECTIVES_MAP[p.id] || [];
+      // Resolved in liveData.ts: Notion multi-select, else the historical mapping, else none.
+      const objectives = p.businessObjectives ?? PROJECT_BUSINESS_OBJECTIVES_MAP[p.id] ?? [];
       const objMatch =
         activeObjectiveFilter === 'ALL' || objectives.includes(activeObjectiveFilter);
 
