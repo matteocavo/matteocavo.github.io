@@ -13,6 +13,7 @@
 | Rome Public Transport Reliability | [GitHub](https://github.com/matteocavo/rome-public-transport-reliability) | [Dashboard Power BI / Power BI dashboard](https://app.powerbi.com/view?r=eyJrIjoiODEwZDc0ZjItNDExNi00MGVkLWI5NjEtZTI3YjYzMThkMDhhIiwidCI6IjgwNjZmMmRlLTgxZDctNGVjNC04Y2E5LTgzNzVjOTA4NjViNSJ9) · [Catalogo Nazionale Dati Aperti / National Open Data Catalog](https://www.dati.gov.it/node/542) · [PDF e screenshot datati / Dated PDF and screenshots](https://github.com/matteocavo/rome-public-transport-reliability/tree/main/dashboard/databricks) |
 | Streaming Competitive Benchmark | [GitHub](https://github.com/matteocavo/Streaming_Competitive_Benchmark) | [Dashboard e metodi / Dashboard and methods](https://github.com/matteocavo/Streaming_Competitive_Benchmark/tree/main/dashboard) |
 | Streaming Metadata Analytics | [GitHub](https://github.com/matteocavo/streaming-metadata-analytics) | [Dashboard su dati sintetici / Synthetic-data dashboard](https://github.com/matteocavo/streaming-metadata-analytics/tree/main/dashboard) |
+| DataCivicLab · Open Data Explorer | [GitHub](https://github.com/dataciviclab/data-explorer) | [Esplora i dati / Live Data Explorer](https://explorer.dataciviclab.org/) |
 | Generative Art · Python | [GitHub](https://github.com/matteocavo/generative-art-python) | [Galleria live / Live gallery](https://matteocavo.github.io/generative-art-python/) |
 
 Rome Public Transport Reliability è presente come caso di riutilizzo dei dati aperti nel [Catalogo Nazionale dei Dati Aperti](https://www.dati.gov.it/node/542) (dati.gov.it).
