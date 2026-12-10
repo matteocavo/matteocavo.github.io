@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 const server = await createServer({ root: fileURLToPath(new URL('../', import.meta.url)), server: { middlewareMode: true }, appType: 'custom' });
 try {
   const { buildProjects, selectFlagship, slugForGithubUrl } = await server.ssrLoadModule('/src/data/liveData.ts');
+  const { findByPublicId } = await server.ssrLoadModule('/src/data/projectIdentity.ts');
   const { PROJECT_EVIDENCE, formatVerifiedMetric } = await server.ssrLoadModule('/src/data/projectEvidence.ts');
   const { getCategoriesForTool, reportUnmappedTools } = await server.ssrLoadModule('/src/data/techCategories.ts');
   const { splitBilingualNotes } = await server.ssrLoadModule('/src/data/bilingualNotes.ts');
@@ -45,8 +46,50 @@ try {
   assert.equal(unsafe.outputType, null);
   assert.equal(new Set(projects.map(p => p.id)).size, projects.length);
   assert.deepEqual(buildProjects([...records].reverse()).map(p => p.id).sort(), projects.map(p => p.id).sort());
-  // Every project must resolve to a canonical slug (deep links, objective filters); a Notion GitHub URL change must fail here.
-  for (const p of projects) assert.ok(PROJECT_BUSINESS_OBJECTIVES_MAP[p.id], `non-canonical project id "${p.id}" (${p.githubUrl}): add its GitHub URL to CANONICAL_SLUG_BY_GITHUB_URL`);
+  // Identity: historical ids are pinned to their Notion records; new projects need no code mapping.
+  const HISTORICAL = { '3f2dbce0-1b30-8161-89c3-d6b201ffa418': 'rome-transport', '406dbce0-1b30-817a-a75f-d9945fc3a16e': 'rome-mobility-intelligence',
+    '406dbce0-1b30-81e4-a7a8-e7b2a87310ea': 'fts-eu-grants', '305dbce0-1b30-80a0-9747-c261b6447822': 'ispra-waste', '323dbce0-1b30-81a6-87d5-da5f28be4a62': 'quaero',
+    '315dbce0-1b30-80a8-bc62-f13d508d1f13': 'openbdap', '314dbce0-1b30-8075-bbaa-f648f7a7ce51': 'streaming-benchmark', '2cadbce0-1b30-805e-adae-f86669f3d66b': 'streaming-metadata',
+    '429dbce0-1b30-812d-8386-f560ab2c8107': 'dataciviclab-platform' };
+  for (const p of projects) {
+    if (HISTORICAL[p.notionId]) assert.equal(p.id, HISTORICAL[p.notionId], `historical id changed for ${p.notionId}`);
+    // Objectives: Notion when set, else the historical mapping, else none ("All" only) — never a failure.
+    if (!p.businessObjectives.length) console.warn(`[objectives] "${p.id}" has no Business Objectives: listed under "All" only.`);
+  }
+  for (const [notionId, slug] of Object.entries(HISTORICAL)) {
+    const r = ready.find((x) => x.id === notionId);
+    // With the Notion multi-select empty, a historical project keeps exactly its historical objectives.
+    if (r && !r.businessObjectives?.length) assert.deepEqual(buildProjects([r])[0].businessObjectives, PROJECT_BUSINESS_OBJECTIVES_MAP[slug]);
+  }
+  // A new Portfolio Ready record (no Slug, unmapped GitHub URL, no objectives) is published, can be flagship, and its old GitHub-derived id stays a deep-link alias.
+  const fresh = { ...ready[0], id: 'aaaaaaaa-1b30-8000-9000-0123456789ab', title: 'Brand new project', github: 'https://github.com/example/brand-new.project', slug: null, businessObjectives: [], isFlagship: true };
+  const mixed = buildProjects([...ready.map((r) => ({ ...r, isFlagship: false })), fresh]);
+  const newProject = mixed.find((p) => p.notionId === fresh.id);
+  assert.equal(newProject.id, 'project-0123456789ab');
+  assert.deepEqual(newProject.businessObjectives, []);
+  assert.ok(newProject.aliases.includes('project-example-brand-new-project'));
+  assert.equal(selectFlagship(mixed).notionId, fresh.id);
+  assert.equal(new Set(mixed.map((p) => p.id)).size, mixed.length);
+  const withSlug = buildProjects([...ready, { ...fresh, slug: 'brand-new', businessObjectives: ['Decision Support & BI', 'Unknown'] }]).find((p) => p.notionId === fresh.id);
+  assert.equal(withSlug.id, 'brand-new');
+  assert.deepEqual(withSlug.businessObjectives, ['decision-support-bi']);
+  // Deep links (Codex F1/F2): a new Slug cannot take DataCivicLab's aliases, which still open DataCivicLab, also after a repository rename.
+  const dcl = ready.find((r) => HISTORICAL[r.id] === 'dataciviclab-platform');
+  if (dcl) {
+    for (const taken of ['project-f560ab2c8107', 'project-dataciviclab-data-explorer']) {
+      const site = buildProjects([...ready, { ...fresh, isFlagship: false, slug: taken }]);
+      assert.equal(findByPublicId(site, taken).notionId, dcl.id, `#${taken} must open DataCivicLab`);
+      assert.notEqual(site.find((p) => p.notionId === fresh.id).id, taken);
+    }
+    const renamed = buildProjects(ready.map((r) => r.id === dcl.id ? { ...r, github: 'https://github.com/dataciviclab/platform' } : r));
+    for (const hash of ['dataciviclab-platform', 'project-dataciviclab-data-explorer', 'project-dataciviclab-platform', 'project-f560ab2c8107']) assert.equal(findByPublicId(renamed, hash).notionId, dcl.id, `#${hash}`);
+  }
+  // Every id and alias of the current site points to exactly one project.
+  const links = projects.flatMap((p) => [p.id, ...p.aliases].map((l) => [l, p.id]));
+  assert.equal(new Set(links.map(([l]) => l)).size, links.length);
+  // Changing the GitHub URL of a historical record does not change its id.
+  const moved = ready.find((r) => HISTORICAL[r.id] === 'rome-transport');
+  assert.equal(buildProjects([{ ...moved, github: 'https://github.com/someone/renamed-repo' }])[0].id, 'rome-transport');
   // Exactly one Notion flagship among Portfolio Ready projects, and it is the one rendered.
   const flagged = ready.filter(r => r.isFlagship === true);
   assert.equal(flagged.length, 1, `expected exactly one Portfolio Flagship, found ${flagged.length}`);

@@ -32,9 +32,13 @@
 // fixture copy that can drift from the Notion-synced data.
 // =============================================================================
 
-import { NotionProjectData, SecondaryRepoData, RawGithubRepo } from './portfolioData';
+import { NotionProjectData, SecondaryRepoData, RawGithubRepo, BUSINESS_OBJECTIVES, BusinessObjectiveId, PROJECT_BUSINESS_OBJECTIVES_MAP } from './portfolioData';
 import { splitBilingualNotes } from './bilingualNotes';
 import { resolveOutputType, safeHttpUrl } from './outputTypes';
+import { resolveProjectIdentities, slugForGithubUrl } from './projectIdentity';
+
+// Re-exported for existing callers (tests, validator): historical GitHub-derived id rule.
+export { slugForGithubUrl };
 import {
   computeTechCategoryStats,
   deriveHighlightCategory,
@@ -69,6 +73,9 @@ export interface RealProjectRecord {
   // Notion "Output Type" select (optional): null when empty, absent in exports
   // written before the field was synced.
   outputType?: string | null;
+  // Optional Notion "Slug" (Text) and "Business Objectives" (Multi-select): absent in older exports.
+  slug?: string | null;
+  businessObjectives?: string[];
 }
 
 interface RealGithubRepoRecord {
@@ -84,45 +91,12 @@ interface RealGithubRepoRecord {
   owner: { login: string };
 }
 
-// ---------------------------------------------------------------------------
-// Canonical GitHub URL -> stable slug. The real Notion export uses opaque
-// UUIDs for `id`, which are unsuitable as the stable identifier the rest of
-// App.tsx already relies on (deep-link hashes, the chatbot knowledge base,
-// PROJECT_BUSINESS_OBJECTIVES_MAP, dynamicTechStats). Rather than invent new
-// slugs, this reuses the exact slugs the approved frontend already shipped
-// with, keyed off each project's own canonical (real) GitHub URL so the
-// mapping is driven by real data, not a hardcoded Notion UUID.
-// ---------------------------------------------------------------------------
-const CANONICAL_SLUG_BY_GITHUB_URL: Record<string, string> = {
-  'https://github.com/matteocavo/rome-public-transport-reliability': 'rome-transport',
-  'https://github.com/matteocavo/rome-mobility-intelligence': 'rome-mobility-intelligence',
-  'https://github.com/matteocavo/interview-copilot': 'interview-copilot',
-  'https://github.com/matteocavo/fts-eu-grants': 'fts-eu-grants',
-  'https://github.com/matteocavo/fts-eu-grants-powerbi': 'fts-eu-grants',
-  'https://github.com/dataciviclab/dataset-incubator/tree/main/candidates/fts-eu-grants': 'fts-eu-grants',
-  'https://github.com/matteocavo/audience-segmentation-growth-intelligence': 'audience-segmentation-growth-intelligence',
-  'https://github.com/dataciviclab/progetto-pilota': 'ispra-waste',
-  'https://github.com/matteocavo/Quaero': 'quaero',
-  'https://github.com/dataciviclab/openbdap-saldi-storico-stato': 'openbdap',
-  'https://github.com/matteocavo/Streaming_Competitive_Benchmark': 'streaming-benchmark',
-  'https://github.com/matteocavo/streaming-metadata-analytics': 'streaming-metadata',
-  'https://github.com/dataciviclab/data-explorer': 'dataciviclab-platform'
-};
+// Project ids (historical registry, GitHub aliases, Notion Slug, generated ids)
+// are resolved in projectIdentity.ts, shared by runtime, validator and tests.
 
 /** The stable fallback flagship: identified by its real, canonical GitHub
  *  repository URL (Phase 3 Priority 2 requirement), not a hardcoded Notion id. */
 const FALLBACK_FLAGSHIP_GITHUB_URL = 'https://github.com/matteocavo/rome-public-transport-reliability';
-
-export function slugForGithubUrl(githubUrl: string): string {
-  const url = new URL(githubUrl);
-  const path = url.pathname.replace(/\/+$/, '').replace(/\.git$/i, '');
-  const canonical = `https://github.com${path}`;
-  const known = Object.entries(CANONICAL_SLUG_BY_GITHUB_URL)
-    .find(([key]) => key.toLowerCase() === canonical.toLowerCase());
-  if (known) return known[1];
-  // Include owner and path to avoid collisions between identically named repos.
-  return `project-${path.slice(1).toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
-}
 
 function inferDashboardType(dashboardUrl: string | null): 'pdf' | 'live_powerbi' | 'internal' | null {
   if (!dashboardUrl) return null;
@@ -138,16 +112,35 @@ function inferDashboardType(dashboardUrl: string | null): 'pdf' | 'live_powerbi'
   return 'internal';
 }
 
+/** Business Objectives: the Notion multi-select when it has recognised values;
+ * otherwise the historical mapping (historical projects only, during migration);
+ * otherwise none, so the project appears under "All" only. An empty multi-select on a
+ * historical project therefore keeps its historical objectives. */
+const OBJECTIVE_BY_LABEL = new Map(
+  BUSINESS_OBJECTIVES.filter((o) => o.id !== 'ALL').map((o) => [o.labelEn.trim().toLowerCase(), o.id as BusinessObjectiveId])
+);
+export function resolveBusinessObjectives(notionValues: unknown, projectId: string): BusinessObjectiveId[] {
+  const names = Array.isArray(notionValues) ? notionValues.filter((v): v is string => typeof v === 'string') : [];
+  const fromNotion = [...new Set(names.map((n) => OBJECTIVE_BY_LABEL.get(n.trim().toLowerCase())).filter((id): id is BusinessObjectiveId => !!id))];
+  if (fromNotion.length > 0) return fromNotion;
+  return [...(PROJECT_BUSINESS_OBJECTIVES_MAP[projectId] ?? [])];
+}
+
 export function buildProjects(realProjects: RealProjectRecord[]): NotionProjectData[] {
-  return realProjects
-    .filter((p) => p.status === 'Portfolio Ready')
+  const ready = realProjects.filter((p) => p.status === 'Portfolio Ready');
+  const identities = resolveProjectIdentities(ready.map((p) => ({ id: p.id, github: p.github, slug: p.slug })));
+  return ready
     .map((p) => {
+      const identity = identities.get(p.id)!;
       // Only absolute http(s) links are used; anything else means no output button.
       const dashboardUrl = safeHttpUrl(p.dashboard);
       const highlightCategoryIt = deriveHighlightCategory(p.tools, 'it');
       const highlightCategoryEn = deriveHighlightCategory(p.tools, 'en');
       return {
-        id: slugForGithubUrl(p.github),
+        id: identity.slug,
+        notionId: p.id,
+        aliases: identity.aliases,
+        businessObjectives: resolveBusinessObjectives(p.businessObjectives, identity.slug),
         titleIt: p.title,
         titleEn: p.title,
         businessGoalIt: p.businessGoalIt,
