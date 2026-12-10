@@ -1640,7 +1640,7 @@ export default function App() {
 
                     <div className={isMobileSim ? 'flex flex-col' : 'grid grid-cols-1 lg:grid-cols-12 gap-0'}>
                       {/* Left: Uncropped Real Screenshot in Light Neutral Container */}
-                      <div className={`${isMobileSim ? 'w-full' : 'lg:col-span-7'} bg-[#F8FAFC] p-4 sm:p-6 flex flex-col sm:flex-row items-center justify-center relative group border-b lg:border-b-0 lg:border-r border-[#E2E8F0]`}>
+                      <div className={`${isMobileSim ? 'w-full' : 'lg:col-span-7'} bg-[#F8FAFC] p-4 sm:p-6 flex flex-col items-center justify-center relative group border-b lg:border-b-0 lg:border-r border-[#E2E8F0]`}>
                         <img
                           key={`${flagshipProject.id}-${siteLang}`}
                           src={localizedCover(flagshipProject.image, siteLang)}
@@ -1650,14 +1650,14 @@ export default function App() {
                           }}
                           alt={`${flagshipProject.titleEn} uncropped dashboard preview`}
                           loading="lazy"
-                          className="w-full h-auto max-h-[420px] object-contain rounded-xl border border-[#CBD5E1] cursor-pointer shadow-sm hover:shadow-md transition-shadow bg-[#FFFFFF]"
+                          className="w-auto max-w-full h-auto max-h-[min(640px,75vh)] object-contain rounded-xl border border-[#CBD5E1] cursor-pointer shadow-sm hover:shadow-md transition-shadow bg-[#FFFFFF]"
                           onClick={() => setLightboxProject(flagshipProject)}
                         />
                         <button
                           type="button"
                           onClick={() => setLightboxProject(flagshipProject)}
-                          // Below sm the button sits under the cover so it never hides the screenshot's footer.
-                          className="mt-3 self-end sm:mt-0 sm:self-auto sm:absolute sm:bottom-6 sm:right-6 px-3 py-1.5 rounded-lg bg-[#FFFFFF]/95 hover:bg-[#FFFFFF] text-[#111111] text-[11px] font-semibold border border-[#CBD5E1] hover:border-[#2563EB] flex items-center gap-1.5 cursor-pointer shadow-sm transition-all"
+                          // The button sits under the cover so it never hides the screenshot's footer.
+                          className="mt-3 self-end px-3 py-1.5 rounded-lg bg-[#FFFFFF]/95 hover:bg-[#FFFFFF] text-[#111111] text-[11px] font-semibold border border-[#CBD5E1] hover:border-[#2563EB] flex items-center gap-1.5 cursor-pointer shadow-sm transition-all"
                         >
                           <Maximize2 className="w-3.5 h-3.5 text-[#2563EB]" />
                           <span>{siteLang === 'it' ? 'Schermo intero' : 'Zoom Fullscreen'}</span>
