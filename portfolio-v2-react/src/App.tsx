@@ -1640,7 +1640,7 @@ export default function App() {
 
                     <div className={isMobileSim ? 'flex flex-col' : 'grid grid-cols-1 lg:grid-cols-12 gap-0'}>
                       {/* Left: Uncropped Real Screenshot in Light Neutral Container */}
-                      <div className={`${isMobileSim ? 'w-full' : 'lg:col-span-7'} bg-[#F8FAFC] p-4 sm:p-6 flex flex-col items-center justify-center relative group border-b lg:border-b-0 lg:border-r border-[#E2E8F0]`}>
+                      <div className={`${isMobileSim ? 'w-full' : 'lg:col-span-7'} bg-[#F8FAFC] p-4 sm:p-6 flex flex-col items-center ${expandedProjectId === flagshipProject.id ? 'justify-start' : 'justify-center'} relative group border-b lg:border-b-0 lg:border-r border-[#E2E8F0]`}>
                         <img
                           key={`${flagshipProject.id}-${siteLang}`}
                           src={localizedCover(flagshipProject.image, siteLang)}
@@ -1650,7 +1650,8 @@ export default function App() {
                           }}
                           alt={`${flagshipProject.titleEn} uncropped dashboard preview`}
                           loading="lazy"
-                          className="w-full aspect-video object-cover object-top rounded-xl border border-[#CBD5E1] cursor-pointer shadow-sm hover:shadow-md transition-shadow bg-[#FFFFFF]"
+                          // Closed card: 16:9 panoramic preview. Drawer open: the whole screenshot, original proportions.
+                          className={`w-full ${expandedProjectId === flagshipProject.id ? 'h-auto object-contain' : 'aspect-video object-cover object-top'} rounded-xl border border-[#CBD5E1] cursor-pointer shadow-sm hover:shadow-md transition-shadow bg-[#FFFFFF]`}
                           onClick={() => setLightboxProject(flagshipProject)}
                         />
                         <button
@@ -1717,56 +1718,57 @@ export default function App() {
                           </div>
                         </div>
 
-                        {/* Direct Links */}
-                        <div className="pt-3 border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-2">
-                          <div className="flex flex-wrap gap-1 text-[10px] font-mono text-[#64748B]">
-                            {getConciseProjectBadges(flagshipProject.tools, 3).map((tool) => (
-                              <span key={tool} className="bg-[#F8FAFC] border border-[#E2E8F0] px-1.5 py-0.5 rounded">
-                                {tool}
-                              </span>
-                            ))}
-                          </div>
-                          <div className="flex flex-wrap items-center gap-2">
-                            {flagshipProject.dashboardUrl && (
-                              <a
-                                href={flagshipProject.dashboardUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-white bg-[#2563EB] hover:bg-[#1D4ED8] rounded-lg transition-colors shadow-2xs"
-                              >
-                                <span>
-                                  {flagshipProject.dashboardType === 'pdf'
-                                    ? (siteLang === 'it' ? 'Dashboard PDF' : 'PDF Dashboard')
-                                    : flagshipProject.dashboardType === 'live_powerbi'
-                                    ? (siteLang === 'it' ? 'BI Live' : 'Live BI')
-                                    : (siteLang === 'it' ? 'Vedi Output' : 'View Output')}
-                                </span>
-                                <ExternalLink className="w-3 h-3" />
-                              </a>
-                            )}
-                            {(SECONDARY_PROJECT_LINKS[flagshipProject.githubUrl] ?? []).map((link) => (
-                              <a
-                                key={link.url}
-                                href={link.url}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-[#1D4ED8] bg-[#FFFFFF] border border-[#93C5FD] hover:bg-[#EFF6FF] rounded-lg transition-colors"
-                              >
-                                <span>{siteLang === 'it' ? link.labelIt : link.labelEn}</span>
-                                <ExternalLink className="w-3 h-3" />
-                              </a>
-                            ))}
-                            <a
-                              href={flagshipProject.githubUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-[#111111] bg-[#F8FAFC] border border-[#CBD5E1] hover:bg-[#EFF6FF] rounded-lg transition-colors"
-                            >
-                              <Github className="w-3.5 h-3.5" />
-                              <span>GitHub</span>
-                            </a>
-                          </div>
-                        </div>
+                      </div>
+                    </div>
+
+                    {/* Direct Links: full card width, so tags (left) and buttons (right) share one row on desktop */}
+                    <div className="px-5 py-3 sm:px-6 border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex flex-wrap gap-1 text-[10px] font-mono text-[#64748B]">
+                        {getConciseProjectBadges(flagshipProject.tools, 3).map((tool) => (
+                          <span key={tool} className="bg-[#F8FAFC] border border-[#E2E8F0] px-1.5 py-0.5 rounded">
+                            {tool}
+                          </span>
+                        ))}
+                      </div>
+                      <div className="flex flex-wrap items-center gap-2">
+                        {flagshipProject.dashboardUrl && (
+                          <a
+                            href={flagshipProject.dashboardUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-white bg-[#2563EB] hover:bg-[#1D4ED8] rounded-lg transition-colors shadow-2xs"
+                          >
+                            <span>
+                              {flagshipProject.dashboardType === 'pdf'
+                                ? (siteLang === 'it' ? 'Dashboard PDF' : 'PDF Dashboard')
+                                : flagshipProject.dashboardType === 'live_powerbi'
+                                ? (siteLang === 'it' ? 'BI Live' : 'Live BI')
+                                : (siteLang === 'it' ? 'Vedi Output' : 'View Output')}
+                            </span>
+                            <ExternalLink className="w-3 h-3" />
+                          </a>
+                        )}
+                        {(SECONDARY_PROJECT_LINKS[flagshipProject.githubUrl] ?? []).map((link) => (
+                          <a
+                            key={link.url}
+                            href={link.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-[#1D4ED8] bg-[#FFFFFF] border border-[#93C5FD] hover:bg-[#EFF6FF] rounded-lg transition-colors"
+                          >
+                            <span>{siteLang === 'it' ? link.labelIt : link.labelEn}</span>
+                            <ExternalLink className="w-3 h-3" />
+                          </a>
+                        ))}
+                        <a
+                          href={flagshipProject.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-[#111111] bg-[#F8FAFC] border border-[#CBD5E1] hover:bg-[#EFF6FF] rounded-lg transition-colors"
+                        >
+                          <Github className="w-3.5 h-3.5" />
+                          <span>GitHub</span>
+                        </a>
                       </div>
                     </div>
                   </RevealCard>
