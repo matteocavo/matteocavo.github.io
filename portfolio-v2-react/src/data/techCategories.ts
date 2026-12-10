@@ -503,10 +503,14 @@ function resolveProjectCategoryShortLabel(
  * Distinguishes Lakehouse vs. pipeline-only data engineering and classical ML
  * vs. LLM/RAG application engineering. Includes a deterministic alphabetical
  * fallback for unknown tools.
+ * `maxCategories` (default 2, used by every project card) lets the flagship
+ * header show one more matched category, in the same priority order, so a
+ * project that adds BI keeps its Data Engineering & Lakehouse label.
  */
 export function deriveHighlightCategory(
   tools: readonly string[],
-  lang: 'it' | 'en' = 'en'
+  lang: 'it' | 'en' = 'en',
+  maxCategories: number = 2
 ): string {
   const hasLakehouseArchitecture = tools.some((t) =>
     LAKEHOUSE_ARCHITECTURE_SET.has(normalizeToolName(t))
@@ -535,6 +539,13 @@ export function deriveHighlightCategory(
   const matched = priorityOrder
     .map((id) => CATEGORY_BY_ID.get(id)!)
     .filter((cat) => projectMatchesCategory(tools, cat));
+
+  if (maxCategories > 2 && matched.length > 2) {
+    return matched
+      .slice(0, maxCategories)
+      .map((cat) => resolveProjectCategoryShortLabel(cat, tools, lang, hasLakehouseArchitecture))
+      .join(' · ');
+  }
 
   if (matched.length >= 2) {
     const first = resolveProjectCategoryShortLabel(

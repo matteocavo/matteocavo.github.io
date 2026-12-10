@@ -126,6 +126,52 @@ test('a flag inside a sentence is not a language marker', () => {
   assert.equal(en, raw);
 });
 
+console.log('splitBilingualNotes — language sections (flag alone on its own line)');
+
+test('fully bilingual sections: each language shows only its own sections, no notice, no flags', () => {
+  const raw = [
+    '🇮🇹',
+    'Sezione uno\nTesto italiano uno.',
+    'Sezione due\n• punto a\n• punto b',
+    '🇬🇧',
+    'Section one\nEnglish text one.',
+    'Section two\n• point a\n• point b'
+  ].join('\n\n');
+  const { it, en } = splitBilingualNotes(raw);
+  assert.equal(it, 'Sezione uno\nTesto italiano uno.\n\nSezione due\n• punto a\n• punto b');
+  assert.equal(en, 'Section one\nEnglish text one.\n\nSection two\n• point a\n• point b');
+  assert.ok(!it.includes('English') && !en.includes('italiano'));
+  assert.ok(!en.includes(NOTICE));
+});
+
+test('a flag line may be followed directly by its first section (single newline)', () => {
+  const { it, en } = splitBilingualNotes('🇮🇹\nSezione\nTesto.\n\nAltro.\n\n🇬🇧\nSection\nText.\n\nMore.');
+  assert.equal(it, 'Sezione\nTesto.\n\nAltro.');
+  assert.equal(en, 'Section\nText.\n\nMore.');
+});
+
+test('flag lines separated by single line breaks (no blank lines) still open sections', () => {
+  const raw = '🇮🇹\nRiga uno: 1.234 voci.\nRiga due: 5 giorni.\n🇬🇧\nLine one: 1,234 items.\nLine two: 5 days.';
+  const { it, en } = splitBilingualNotes(raw);
+  assert.equal(it, 'Riga uno: 1.234 voci.\nRiga due: 5 giorni.');
+  assert.equal(en, 'Line one: 1,234 items.\nLine two: 5 days.');
+});
+
+test('lossless across sections, and the order of sections is preserved', () => {
+  const raw = '🇮🇹\n\nA uno.\n\nA due.\n\n🇬🇧\n\nB one.\n\nB two.';
+  const { it, en } = splitBilingualNotes(raw);
+  assert.equal(it, 'A uno.\n\nA due.');
+  assert.equal(en, 'B one.\n\nB two.');
+  const missing = [...words(raw)].filter((w) => !words(`${it}\n${en}`).has(w));
+  assert.deepEqual(missing, []);
+});
+
+test('an inline-marked paragraph after a section falls back to the per-paragraph rules', () => {
+  const { it, en } = splitBilingualNotes('🇮🇹\n\nSezione.\n\n🇬🇧 Inline EN.\n\nDoc.');
+  assert.equal(it, 'Sezione.\n\nDoc.');
+  assert.equal(en, `Inline EN.\n\n${NOTICE}\n\nDoc.`);
+});
+
 console.log('splitBilingualNotes — no-marker fallback (every other Notion card)');
 
 test('returns the raw string unchanged for both languages (backward compatible)', () => {

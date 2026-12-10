@@ -148,8 +148,10 @@ export function buildProjects(realProjects: RealProjectRecord[]): NotionProjectD
         businessGoalEn: p.businessGoalEn,
         tools: p.tools,
         keyKPIs: p.keyKPIs,
-        datasetIt: p.dataset,
-        datasetEn: p.dataset,
+        // Same bilingual convention as Notes / Insights; a Dataset without
+        // 🇮🇹/🇬🇧 markers is used unchanged in both languages.
+        datasetIt: splitBilingualNotes(p.dataset).it,
+        datasetEn: splitBilingualNotes(p.dataset).en,
         date: p.date,
         notesIt: splitBilingualNotes(p.notes).it,
         notesEn: splitBilingualNotes(p.notes).en,

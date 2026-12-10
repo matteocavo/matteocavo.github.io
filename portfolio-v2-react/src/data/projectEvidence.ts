@@ -9,7 +9,9 @@ export interface VerifiedMetric {
   value: number;
   decimals: number;
   unit?: string;
-  scope: 'dataset' | 'test-classification' | 'test-regression';
+  // bi-snapshot / bi-model: the validated Power BI Gold snapshot and its
+  // semantic model, a different perimeter from the historical ML dataset.
+  scope: 'dataset' | 'test-classification' | 'test-regression' | 'bi-snapshot' | 'bi-model';
   // Display-only toggle: when true, this metric is kept out of the flagship
   // card's compact summary tile grid (App.tsx's flagshipMetricTiles) but the
   // metric itself — id, label, value, decimals, scope — is untouched and
@@ -66,12 +68,18 @@ export const PROJECT_EVIDENCE: Readonly<Record<string, ProjectEvidence>> = {
     deploymentSourceUrl: `${RMI}/blob/e4112a287e2f76b9396a1c8746350a045f5ff04b/docs/PRODUCTION_DEPLOYMENT.md`
   },
   [CORE]: {
-    sourceUrl: `${CORE}/blob/016d11eefceb97272f3637085e9a905d8a92d460/README.md`,
+    // Power BI figures: dashboard/powerbi/README.md; ML figures: README.md, both at baseline f1a96042.
+    sourceUrl: `${CORE}/blob/f1a96042dc66e2c5e641335c9852350e7e3bfb5f/dashboard/powerbi/README.md`,
     metrics: [
-      { id: 'observations', labelIt: 'Osservazioni etichettate', labelEn: 'Labeled observations', value: 9975703, decimals: 0, scope: 'dataset' },
-      { id: 'snapshots', labelIt: 'Snapshot storiche', labelEn: 'Historical snapshots', value: 964, decimals: 0, scope: 'dataset' },
-      { id: 'f1', labelIt: 'TEST Spark · F1 classificazione', labelEn: 'Spark TEST · Classification F1', value: 0.8283, decimals: 4, scope: 'test-classification' },
-      { id: 'mae', labelIt: 'TEST Spark · MAE regressione', labelEn: 'Spark TEST · Regression MAE', value: 136.9818, decimals: 2, unit: 's', scope: 'test-regression' }
+      { id: 'bi-observations', labelIt: 'Osservazioni analizzate (Power BI)', labelEn: 'Analysed observations (Power BI)', value: 105825005, decimals: 0, scope: 'bi-snapshot' },
+      { id: 'bi-routes', labelIt: 'Linee monitorate', labelEn: 'Monitored routes', value: 433, decimals: 0, scope: 'bi-snapshot' },
+      { id: 'dax-measures', labelIt: 'Misure DAX', labelEn: 'DAX measures', value: 303, decimals: 0, scope: 'bi-model' },
+      { id: 'f1', labelIt: 'F1 TEST Spark storico', labelEn: 'Historical Spark TEST F1', value: 0.8283, decimals: 4, scope: 'test-classification' },
+      // Historical ML figures: kept in the evidence data, left out of the four summary tiles.
+      { id: 'observations', labelIt: 'Osservazioni etichettate (dataset ML)', labelEn: 'Labeled observations (ML dataset)', value: 9975703, decimals: 0, scope: 'dataset', hideFromFlagshipSummary: true },
+      { id: 'snapshots', labelIt: 'Snapshot storiche', labelEn: 'Historical snapshots', value: 964, decimals: 0, scope: 'dataset', hideFromFlagshipSummary: true },
+      { id: 'pr-auc', labelIt: 'PR-AUC TEST Spark storico', labelEn: 'Historical Spark TEST PR-AUC', value: 0.9063, decimals: 4, scope: 'test-classification', hideFromFlagshipSummary: true },
+      { id: 'mae', labelIt: 'TEST Spark · MAE regressione', labelEn: 'Spark TEST · Regression MAE', value: 136.9818, decimals: 2, unit: 's', scope: 'test-regression', hideFromFlagshipSummary: true }
     ],
     contextIt: 'Foundation Databricks / Spark: ingestion GTFS/GTFS-RT, Bronze/Silver, feature engineering, Gold, qualità dati e dashboard. Metriche TEST Spark storiche con split temporale indicativo 70/15/15, purge delle etichette e selezione su validation.',
     contextEn: 'Databricks / Spark foundation: GTFS/GTFS-RT ingestion, Bronze/Silver, feature engineering, Gold, data quality and dashboards. Historical Spark TEST metrics with an approximately 70/15/15 temporal split, label purging and validation-based selection.',
