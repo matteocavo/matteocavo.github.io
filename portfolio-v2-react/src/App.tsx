@@ -1650,7 +1650,7 @@ export default function App() {
                           }}
                           alt={`${flagshipProject.titleEn} uncropped dashboard preview`}
                           loading="lazy"
-                          className="w-auto max-w-full h-auto max-h-[min(640px,75vh)] object-contain rounded-xl border border-[#CBD5E1] cursor-pointer shadow-sm hover:shadow-md transition-shadow bg-[#FFFFFF]"
+                          className="w-full aspect-video object-cover object-top rounded-xl border border-[#CBD5E1] cursor-pointer shadow-sm hover:shadow-md transition-shadow bg-[#FFFFFF]"
                           onClick={() => setLightboxProject(flagshipProject)}
                         />
                         <button
