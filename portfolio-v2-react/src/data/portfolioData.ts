@@ -120,7 +120,8 @@ export const PROJECT_BUSINESS_OBJECTIVES_MAP: Record<string, BusinessObjectiveId
   'quaero': ['data-engineering-automation', 'data-quality-metadata'],
   'openbdap': ['public-policy-open-data', 'decision-support-bi'],
   'streaming-benchmark': ['decision-support-bi', 'data-quality-metadata'],
-  'streaming-metadata': ['decision-support-bi', 'data-quality-metadata']
+  'streaming-metadata': ['decision-support-bi', 'data-quality-metadata'],
+  'dataciviclab-platform': ['data-engineering-automation', 'public-policy-open-data']
 };
 
 // ---------------------------------------------------------------------------
