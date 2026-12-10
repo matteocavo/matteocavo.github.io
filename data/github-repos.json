@@ -1,5 +1,30 @@
 [
   {
+    "name": "generative-art-python",
+    "full_name": "matteocavo/generative-art-python",
+    "description": "Generative art scripts built with NumPy and Matplotlib — 10 standalone artworks + parametric generator",
+    "html_url": "https://github.com/matteocavo/generative-art-python",
+    "topics": [
+      "algorithmic-art",
+      "creative-coding",
+      "generative-art",
+      "mandala",
+      "matplotlib",
+      "numpy",
+      "portfolio",
+      "python",
+      "sacred-geometry"
+    ],
+    "stargazers_count": 1,
+    "updated_at": "2026-12-10T11:38:01Z",
+    "pushed_at": "2026-11-16T19:38:49Z",
+    "archived": false,
+    "fork": false,
+    "owner": {
+      "login": "matteocavo"
+    }
+  },
+  {
     "name": "rome-mobility-intelligence",
     "full_name": "matteocavo/rome-mobility-intelligence",
     "description": "Piattaforma di analisi e previsione dell'affidabilità del trasporto pubblico di Roma. | Rome public transport reliability and predictive analytics platform. Python · Databricks · Machine Learning · FastAPI · PostgreSQL.",
