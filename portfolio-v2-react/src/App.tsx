@@ -17,6 +17,7 @@ import { OFFICIAL_RECOGNITION } from './data/officialRecognition';
 import { localizedCover, SECONDARY_PROJECT_LINKS } from './data/projectMedia';
 import { ProjectNotes } from './components/ProjectNotes';
 import { ProjectDetailsModal } from './components/ProjectDetailsModal';
+import { PrivacyPolicyModal } from './components/PrivacyPolicyModal';
 import { outputTypeLabel } from './data/outputTypes';
 import {
   computeTechCategoryStats,
@@ -411,6 +412,28 @@ export default function App() {
     const trigger = detailsTriggerRef.current;
     detailsTriggerRef.current = null;
     requestAnimationFrame(() => trigger?.focus({ preventScroll: true }));
+  };
+  // Privacy & cookie notice (footer and contact form); focus goes back to the link that opened it.
+  const [isPrivacyOpen, setIsPrivacyOpen] = useState(false);
+  const legalTriggerRef = useRef<HTMLElement | null>(null);
+  // Fallbacks when the trigger is gone on close (e.g. the form was replaced by its success message
+  // while the notice was open): the success message's button, then the footer link.
+  const contactSuccessRef = useRef<HTMLDivElement>(null);
+  const footerPrivacyRef = useRef<HTMLButtonElement>(null);
+  const openLegal = (trigger: HTMLElement) => {
+    legalTriggerRef.current = trigger;
+    setIsPrivacyOpen(true);
+  };
+  const closeLegal = () => {
+    setIsPrivacyOpen(false);
+    const trigger = legalTriggerRef.current;
+    legalTriggerRef.current = null;
+    requestAnimationFrame(() => {
+      const target = trigger?.isConnected
+        ? trigger
+        : contactSuccessRef.current?.querySelector<HTMLElement>('button') ?? footerPrivacyRef.current;
+      target?.focus({ preventScroll: true });
+    });
   };
   // Phase 4 §3: In-page CV PDF preview modal (replaces "open in new tab" as the
   // primary interaction). The URL is derived from siteLang at click time, not
@@ -2929,7 +2952,7 @@ export default function App() {
                     </h3>
 
                     {formSubmitted ? (
-                      <div className="p-6 bg-[#F8FAFC] border border-[#10B981] rounded-2xl text-center space-y-2">
+                      <div ref={contactSuccessRef} className="p-6 bg-[#F8FAFC] border border-[#10B981] rounded-2xl text-center space-y-2">
                         <Check className="w-8 h-8 text-[#10B981] mx-auto" />
                         <h4 className="font-display font-bold text-sm text-[#111111]">
                           {siteLang === 'it' ? 'Messaggio inviato con successo' : 'Message sent successfully'}
@@ -3038,6 +3061,19 @@ export default function App() {
                               : (siteLang === 'it' ? 'Invia Messaggio' : 'Send Message')}
                           </span>
                         </button>
+
+                        <p className="text-[11px] leading-relaxed text-[#64748B]">
+                          {siteLang === 'it'
+                            ? 'I dati inviati sono usati solo per rispondere alla tua richiesta e sono elaborati tramite il servizio Web3Forms. '
+                            : 'The data you send is used only to answer your request and is processed through the Web3Forms service. '}
+                          <button
+                            type="button"
+                            onClick={(e) => openLegal(e.currentTarget)}
+                            className="text-[#2563EB] hover:text-[#1D4ED8] underline underline-offset-2 cursor-pointer"
+                          >
+                            {siteLang === 'it' ? 'Informativa privacy' : 'Privacy notice'}
+                          </button>
+                        </p>
                       </form>
                     )}
                   </RevealCard>
@@ -3049,19 +3085,29 @@ export default function App() {
                 9. FOOTER
                 =================================================================== */}
             <footer className={`bg-[#111111] border-t border-[#222222] text-xs text-[#94A3B8] ${isMobileSim ? 'px-4 py-5' : 'px-6 lg:px-12 py-6'}`}>
-              <div className="max-w-[1240px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+              <div className="max-w-[1240px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 max-sm:pb-14 sm:max-lg:pr-16">
                 <p className="text-center sm:text-left">
                   © Matteo Cavo — Portfolio AI&nbsp;&amp;&nbsp;Data&nbsp;Engineer&nbsp;| Data&nbsp;&amp;&nbsp;BI&nbsp;Analyst
                 </p>
-                <div className="flex items-center gap-4">
-                  <a href="https://github.com/matteocavo/matteocavo.github.io" target="_blank" rel="noreferrer" className="hover:text-white transition-colors">
+                <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+                  <button
+                    ref={footerPrivacyRef}
+                    type="button"
+                    onClick={(e) => openLegal(e.currentTarget)}
+                    className="whitespace-nowrap hover:text-white transition-colors cursor-pointer"
+                  >
+                    {siteLang === 'it' ? 'Privacy e cookie' : 'Privacy & cookies'}
+                  </button>
+                  <a href="https://github.com/matteocavo/matteocavo.github.io" target="_blank" rel="noreferrer" className="whitespace-nowrap hover:text-white transition-colors">
                     GitHub Repo
                   </a>
-                  <a href="https://dataciviclab.org/" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
+                  <a href="https://dataciviclab.org/" target="_blank" rel="noopener noreferrer" className="whitespace-nowrap hover:text-white transition-colors">
                     DataCivicLab
                   </a>
-                  <span aria-hidden="true" className="h-3 w-px bg-[#334155]" />
-                  <a href="#preview-hero" className="hover:text-white transition-colors">Top ↑</a>
+                  <span className="flex items-center gap-4">
+                    <span aria-hidden="true" className="h-3 w-px bg-[#334155]" />
+                    <a href="#preview-hero" className="whitespace-nowrap hover:text-white transition-colors">Top ↑</a>
+                  </span>
                 </div>
               </div>
             </footer>
@@ -3239,6 +3285,8 @@ export default function App() {
           {detailsProject && (
             <ProjectDetailsModal project={detailsProject} lang={siteLang} onClose={closeProjectDetails} />
           )}
+
+          {isPrivacyOpen && <PrivacyPolicyModal lang={siteLang} onClose={closeLegal} />}
 
           {/* Lightbox Modal for Uncropped High-Resolution Dashboard Inspection (Feature #4) */}
           {lightboxProject && (

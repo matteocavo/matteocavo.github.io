@@ -52,7 +52,7 @@ export const CANONICAL_SLUG_BY_GITHUB_URL: Readonly<Record<string, string>> = {
 export const RESERVED_DOM_IDS: readonly string[] = [
   'hero-tech-card', 'mobile-obj-filter-select', 'mobile-tech-filter-select', 'objective-filter-select',
   'preview-about', 'preview-contact', 'preview-hero', 'preview-process', 'preview-projects',
-  'preview-services', 'preview-skills'
+  'preview-services', 'preview-skills', 'legal-document-title'
 ];
 export const RESERVED_ID_PREFIXES: readonly string[] = ['preview-', 'project-details-title-'];
 
