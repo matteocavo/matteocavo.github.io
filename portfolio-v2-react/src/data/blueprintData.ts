@@ -384,9 +384,9 @@ export const CHATBOT_KNOWLEDGE_BASE: ChatbotQAItem[] = [
     triggerEn: 'What findings emerge from the Streaming Competitive Benchmark?',
     category: 'projects',
     responseIt:
-      'Confrontando Netflix, Prime Video, Disney+ e Apple TV+ tramite dati TMDB API e Power BI, l’analisi dimostra che la sovrapposizione dei cataloghi (indice di Jaccard) è inferiore all’1%: le piattaforme adottano strategie fortemente differenziate. Netflix guida per dimensione complessiva del catalogo ma non per intensità di novità recenti, mentre Apple TV+ concentra le uscite recenti su un catalogo più compatto.',
+      'Il benchmark confronta Netflix, Prime Video, Disney+, Apple TV+ e Paramount+ con dati TMDB API e Power BI. Netflix ha il maggior numero di voci di catalogo nei mercati analizzati (60.908), Prime Video il maggior numero di titoli unici (26.781) e Apple TV+ il 79% di titoli recenti (dal 2021). La sovrapposizione media tra cataloghi è bassa (Jaccard 0,70%, mediana 0,14%), ma varia per coppia e mercato, fino al 3,9% per Disney+ e Netflix in Francia.',
     responseEn:
-      'Benchmarking Netflix, Prime Video, Disney+, and Apple TV+ using TMDB API data and Power BI, the analysis reveals that catalog overlap (Jaccard index) is structurally under 1%: providers follow heavily differentiated editorial strategies. Netflix leads in absolute catalog scale but not in recency intensity, whereas Apple TV+ shows the highest recency focus with a tightly curated catalog.',
+      'The benchmark compares Netflix, Prime Video, Disney+, Apple TV+ and Paramount+ using TMDB API data and Power BI. Netflix has the most catalog entries across covered markets (60,908), Prime Video the most unique titles (26,781), and Apple TV+ 79% recent titles (2021 or later). Mean catalog overlap is low (Jaccard 0.70%, median 0.14%) but varies by pair and market, up to 3.9% for Disney+ and Netflix in France.',
     actionLinks: [
       {
         labelIt: 'Apri Dashboard Power BI Live',
