@@ -224,19 +224,19 @@
       "ETL / Automation"
     ],
     "keyKPIs": [
-      "Total Titles",
       "Recent Content %",
       "Recency Intensity",
       "Genre Concentration Index",
-      "International Exposure Index",
       "Catalog Overlap (Jaccard)",
-      "Weighted Rating (log-adjusted)"
+      "Catalog Entries",
+      "Non-local share (title x market)",
+      "Weighted Rating (vote-count weighted)"
     ],
     "github": "https://github.com/matteocavo/Streaming_Competitive_Benchmark",
     "dashboard": "https://app.powerbi.com/view?r=eyJrIjoiMDVhNGNjNWQtYTc2YS00YmI0LTk2NzctMTcwNWU5OGM0MmM0IiwidCI6IjgwNjZmMmRlLTgxZDctNGVjNC04Y2E5LTgzNzVjOTA4NjViNSJ9",
     "dataset": "TMDB API (multi-market watch provider metadata)",
     "date": "2026-02-27",
-    "notes": "  • Netflix leads in catalog scale but not necessarily recency intensity. \n  • Apple TV+ shows strongest recency focus with narrower catalog breadth.\n  • Cross-platform overlap remains structurally low (<1%), indicating strong differentiation.\n  • A significant portion of titles show limited voting activity, impacting absolute rating interpretation.",
+    "notes": "  • Netflix has the most catalog entries across covered markets (60,908); Prime Video has the most unique titles (26,781). \n  • Apple TV+ has 79% recent titles (2021 or later), with the narrowest catalog. \n  • Mean catalog overlap between competing providers is low (Jaccard 0.70%, median 0.14%), but varies by pair and market (up to 3.9%, Disney+ and Netflix in France).\n  • A significant portion of titles show limited voting activity, impacting absolute rating interpretation.",
     "image": "https://matteocavo.github.io/images/streaming-benchmark.png",
     "isFlagship": false,
     "outputType": "Power BI",
